@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — PROTEXIA Ballistic Protection</title>
+  <meta name="description" content="Request a quote or technical proposal from PROTEXIA.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira+Stencil+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs" data-reveal><a href="index.html">Home</a> / Contact</div>
+      <h1 class="display" data-split>Request a <span class="grad">Quote</span></h1>
+      <p class="lead" data-reveal style="--d:.2s">Tell us what your unit needs. Our team replies to procurement and technical enquiries within one working day.</p>
+    </div>
+    <div class="ghost-word">Contact</div>
+  </section>
+
+  <section style="padding-bottom:100px">
+    <div class="container contact-grid">
+      <div data-reveal="left" id="infoCards"></div>
+      <form class="form" id="form" novalidate data-reveal="right">
+        <div class="field"><label for="f-name">Full name *</label><input id="f-name" name="name" required autocomplete="name"><span class="msg"></span></div>
+        <div class="field"><label for="f-org">Organisation / Unit *</label><input id="f-org" name="organisation" required autocomplete="organization"><span class="msg"></span></div>
+        <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required autocomplete="email"><span class="msg"></span></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"><span class="msg"></span></div>
+        <div class="field"><label for="f-product">Product of interest *</label><select id="f-product" name="product" required></select><span class="msg"></span></div>
+        <div class="field"><label for="f-qty">Estimated quantity</label><input id="f-qty" name="quantity" type="number" min="1" placeholder="e.g. 500"><span class="msg"></span></div>
+        <div class="field full"><label for="f-msg">Requirements *</label><textarea id="f-msg" name="message" required placeholder="Threat level, sizes, colour, delivery timeline…"></textarea><span class="msg"></span></div>
+        <div class="field full" style="flex-direction:row;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+          <span class="muted" style="font-size:13px">Your details are used only to reply to this enquiry.</span>
+          <button type="submit" class="btn btn-primary" data-magnetic>Send Enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="form-ok" id="formOk"></div>
+      </form>
+    </div>
+  </section>
+
+  <section style="padding-bottom:60px">
+    <div class="container">
+      <div class="map" data-reveal="scale"><canvas id="mapCanvas"></canvas><div class="pin-label">PROTEXIA HQ · MANUFACTURING</div></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const $ = PX_$, C = PX_CONTACT, I = PX_ICON;
+      $("#infoCards").innerHTML = [
+        [I.phone, "Phone", `<a href="tel:${C.phone.replace(/\s/g, "")}">${C.phone}</a>`],
+        [I.mail, "Email", `<a href="mailto:${C.email}">${C.email}</a>`],
+        [I.pin, "Headquarters", C.address],
+        [I.clock, "Working hours", C.hours]
+      ].map(([ic, k, v]) => `<div class="info-card"><div class="ic">${ic}</div><div><small>${k}</small><b>${v}</b></div></div>`).join("") +
+        `<div class="info-card" style="border-color:rgba(242,179,61,.3)"><div class="ic" style="background:rgba(242,179,61,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b33d" stroke-width="1.6"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><div><small>Government &amp; Defence</small><b>We take part in tenders, and can provide samples for field trials and documentation for end-user certificates.</b></div></div>`;
+
+      // product select
+      const sel = $("#f-product");
+      sel.innerHTML = `<option value="">Select a product…</option>` + PX_CATEGORIES.map((c) =>
+        `<optgroup label="${c.name}">${PX_PRODUCTS.filter((p) => p.category === c.id).map((p) => `<option value="${p.id}">${p.code} — ${p.name}</option>`).join("")}</optgroup>`).join("") +
+        `<option value="custom">Custom / multiple products</option>`;
+      const pre = new URLSearchParams(location.search).get("product");
+      if (pre) sel.value = pre;
+
+      // validation
+      const form = $("#form");
+      const rules = {
+        name: (v) => v.trim().length > 1 || "Please enter your name",
+        organisation: (v) => v.trim().length > 1 || "Please enter your organisation",
+        email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Please enter a valid email",
+        product: (v) => !!v || "Please choose a product",
+        message: (v) => v.trim().length > 9 || "Please describe your requirement (10+ characters)"
+      };
+      function check(el) {
+        const r = rules[el.name];
+        if (!r) return true;
+        const res = r(el.value);
+        const f = el.closest(".field");
+        f.classList.toggle("err", res !== true);
+        f.querySelector(".msg").textContent = res === true ? "" : res;
+        return res === true;
+      }
+      form.addEventListener("input", (e) => { if (e.target.closest(".field.err")) check(e.target); });
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ok = [...form.elements].filter((el) => el.name).map(check).every(Boolean);
+        if (!ok) return;
+        const d = Object.fromEntries(new FormData(form));
+        const prod = sel.options[sel.selectedIndex].text;
+        const body = `Name: ${d.name}\nOrganisation: ${d.organisation}\nEmail: ${d.email}\nPhone: ${d.phone}\nProduct: ${prod}\nQuantity: ${d.quantity}\n\n${d.message}`;
+        // No backend: open the visitor's mail client with the enquiry pre-filled.
+        location.href = `mailto:${C.email}?subject=${encodeURIComponent("Quote request — " + prod)}&body=${encodeURIComponent(body)}`;
+        const okBox = $("#formOk");
+        okBox.textContent = "Thank you. Your email app has opened with the enquiry filled in. Press send to deliver it to our team.";
+        okBox.classList.add("show");
+      });
+
+      // stylised dot-map
+      const c = $("#mapCanvas"), g = c.getContext("2d"), DPR = Math.min(devicePixelRatio || 1, 2);
+      let W, H, dots = [];
+      function size() {
+        const r = c.getBoundingClientRect(); W = r.width; H = r.height;
+        c.width = W * DPR; c.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+        dots = [];
+        for (let y = 10; y < H; y += 14) for (let x = 10; x < W; x += 14) {
+          const nx = x / W, ny = y / H;
+          const land = Math.sin(nx * 9.1 + Math.cos(ny * 5.3) * 1.7) + Math.cos(ny * 7.7 - nx * 3.2) * 0.9 + Math.sin((nx + ny) * 13) * 0.25;
+          if (land > 0.35) dots.push([x, y, Math.random()]);
+        }
+      }
+      new ResizeObserver(size).observe(c); size();
+      let mapVis = false;
+      new IntersectionObserver((e) => (mapVis = e[0].isIntersecting)).observe(c);
+      (function frame(now) {
+        requestAnimationFrame(frame);
+        if (!mapVis || document.hidden) return;
+        const t = now / 1000, cx = W / 2, cy = H / 2;
+        g.clearRect(0, 0, W, H);
+        dots.forEach(([x, y, s]) => {
+          const d = Math.hypot(x - cx, y - cy);
+          const wave = Math.max(0, 1 - Math.abs(d - ((t * 160) % (W * 0.8))) / 50);
+          g.fillStyle = `rgba(${116 + wave * 120},${168 + wave * 60},255,${0.16 + s * 0.12 + wave * 0.6})`;
+          g.fillRect(x, y, 2.2, 2.2);
+        });
+        for (let i = 0; i < 3; i++) {
+          const k = ((t * 0.6 + i / 3) % 1);
+          g.strokeStyle = `rgba(111,148,64,${1 - k})`; g.lineWidth = 1.5;
+          g.beginPath(); g.arc(cx, cy, 6 + k * 60, 0, Math.PI * 2); g.stroke();
+        }
+        g.fillStyle = "#6f9440"; g.shadowColor = "#6f9440"; g.shadowBlur = 20;
+        g.beginPath(); g.arc(cx, cy, 6, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+      })(0);
+    })();
+  </script>
+</body>
+</html>

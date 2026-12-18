@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — PROTEXIA</title>
+  <meta name="description" content="PROTEXIA product details and specifications.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira+Stencil+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="products">
+
+  <section class="pd">
+    <div class="container">
+      <div class="crumbs mono" style="font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-bottom:26px" data-reveal>
+        <a href="index.html">Home</a> / <a href="products.html">Products</a> / <a id="crCat" href="products.html"></a> / <span id="crName"></span>
+      </div>
+      <div class="pd-grid">
+        <div class="pd-stage" data-reveal="scale">
+          <div class="pd-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>Drag to rotate · Scroll to zoom</div>
+          <div class="pd-colorname" id="colorName"></div>
+          <div class="viewer" id="pdViewer"></div>
+          <div class="pd-tools">
+            <div class="swatches" id="swatches"></div>
+            <div class="icon-btns">
+              <button class="icon-btn on" id="btnSpin" title="Auto-rotate"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"/></svg></button>
+              <button class="icon-btn" id="btnReset" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pd-info">
+          <div data-reveal><span class="chip" id="pdCode"></span> <span class="level" id="pdLevel" style="margin-left:6px"></span></div>
+          <h1 id="pdName" data-reveal style="--d:.05s"></h1>
+          <p class="tagline" id="pdTag" data-reveal style="--d:.1s"></p>
+          <p class="desc" id="pdDesc" data-reveal style="--d:.15s"></p>
+          <div class="kv" id="pdKv" data-reveal style="--d:.2s"></div>
+
+          <div data-reveal id="pdWeight">
+            <div class="block-title">Weight advantage</div>
+            <div class="panel" style="padding:24px">
+              <div class="wrow-head"><b id="pwTitle"></b><span class="save" id="pwPct"></span></div>
+              <div class="wbar ours"><div class="track"><i id="pwOurs"></i></div><span id="pwOursKg"></span></div>
+              <div class="wbar conv"><div class="track"><i style="--w:100%"></i></div><span id="pwConvKg"></span></div>
+              <p class="muted" id="pwText" style="font-size:14px;margin-top:14px"></p>
+            </div>
+          </div>
+          <div data-reveal>
+            <div class="block-title">Key features</div>
+            <ul class="feat-list" id="pdFeat"></ul>
+          </div>
+          <div data-reveal>
+            <div class="block-title">Threats defeated</div>
+            <div class="threats" id="pdThreats"></div>
+          </div>
+          <div data-reveal>
+            <div class="block-title">Technical specifications</div>
+            <table class="spec-table" id="pdSpecs"></table>
+          </div>
+          <div class="pd-actions" data-reveal>
+            <a href="contact.html" id="pdQuote" class="btn btn-primary" data-magnetic>Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="contact.html" class="btn btn-ghost" data-magnetic>Request Datasheet</a>
+          </div>
+          <p class="note">Specifications are indicative. Final ratings, test reports and certificates are provided with each tender or quotation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow">Related</span><h2 class="h2">More in this range</h2></div>
+        <a href="products.html" class="btn btn-ghost" data-magnetic>All products</a>
+      </div>
+      <div class="grid grid-3" id="related"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const $ = PX_$;
+      const id = new URLSearchParams(location.search).get("id");
+      const p = PX_PRODUCTS.find((x) => x.id === id) || PX_PRODUCTS[0];
+      const cat = PX_CATEGORIES.find((c) => c.id === p.category);
+      document.title = `${p.name} (${p.code}) — PROTEXIA`;
+      $("#crCat").textContent = cat.name;
+      $("#crCat").href = "products.html#" + cat.id;
+      $("#crName").textContent = p.code;
+      $("#pdCode").textContent = p.code;
+      $("#pdLevel").textContent = "NIJ LEVEL " + p.level;
+      $("#pdName").textContent = p.name;
+      $("#pdTag").textContent = p.tagline;
+      $("#pdDesc").textContent = p.description;
+      $("#pdQuote").href = "contact.html?product=" + p.id;
+      $("#pdKv").innerHTML = [["Level", p.level], ["Weight", p.weight.split(" (")[0]], ["Material", p.material.split(" ")[0]]]
+        .map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("");
+      if (p.compare) {
+        const pct = Math.round((1 - p.wkg / p.compare.kg) * 100), u = p.category === "panels" && p.id === "px-p400" ? " kg/m²" : " kg";
+        const cn = p.compare.name[0].toLowerCase() + p.compare.name.slice(1), art = /^[aeiou]/i.test(cn) ? "an" : "a";
+        $("#pwTitle").textContent = "PROTEXIA " + p.code + " vs " + cn;
+        $("#pwPct").textContent = "−" + pct + "% WEIGHT";
+        $("#pwOurs").style.setProperty("--w", (p.wkg / p.compare.kg) * 100 + "%");
+        $("#pwOursKg").textContent = p.wkg + u;
+        $("#pwConvKg").textContent = p.compare.kg + u;
+        $("#pwText").textContent = `At ${p.wkg}${u}, the ${p.code} is ${pct}% lighter than ${art} ${cn} (${p.compare.kg}${u}) at the same protection level. That is ${(p.compare.kg - p.wkg).toFixed(2)}${u} less for the user to carry. Comparison uses typical market values and is indicative.`;
+      } else $("#pdWeight").remove();
+      $("#pdFeat").innerHTML = p.features.map((f) => `<li>${PX_ICON.check}<span>${f}</span></li>`).join("");
+      $("#pdSpecs").innerHTML = Object.entries(p.specs).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+      const lvl = p.level.includes("IV") ? "IV" : p.level.includes("III") && !p.level.startsWith("IIIA") ? "III" : "IIIA";
+      $("#pdThreats").innerHTML = (PX_THREATS[lvl] || []).map((t) => `<div class="threat">${t}</div>`).join("");
+
+      // 3D viewer
+      const viewer = new PXViewer.Viewer($("#pdViewer"), { interactive: true, zoom: true, camZ: 5.4, camY: 0.35, rotateSpeed: 0.3, particles: true, particleCount: 400 });
+      let color = p.colors[0];
+      function load(instant) {
+        viewer.setModel(Object.assign({}, p.model, { color }), { instant });
+        $("#colorName").textContent = PX_COLORS[color].name;
+        $("#swatches").querySelectorAll(".swatch").forEach((s) => s.classList.toggle("on", s.dataset.c === color));
+      }
+      $("#swatches").innerHTML = p.colors.map((c) => `<button class="swatch" data-c="${c}" title="${PX_COLORS[c].name}" style="background:${PX_COLORS[c].hex}"></button>`).join("");
+      $("#swatches").addEventListener("click", (e) => {
+        const s = e.target.closest(".swatch");
+        if (!s || s.dataset.c === color) return;
+        color = s.dataset.c;
+        load(false);
+      });
+      load(true);
+      $("#btnSpin").addEventListener("click", (e) => {
+        viewer.opts.autoRotate = !viewer.opts.autoRotate;
+        e.currentTarget.classList.toggle("on", viewer.opts.autoRotate);
+      });
+      $("#btnReset").addEventListener("click", () => { viewer.rot.x = 0; viewer.rot.y = 0; viewer.rot.vy = 0; viewer.zoom = 1; });
+
+      // related
+      let rel = PX_PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id);
+      rel = rel.concat(PX_PRODUCTS.filter((x) => x.category !== p.category)).slice(0, 3);
+      $("#related").innerHTML = rel.map(PX_card).join("");
+      $("#related").querySelectorAll(".card").forEach((c, i) => { c.setAttribute("data-reveal", ""); c.style.setProperty("--d", i * 0.1 + "s"); });
+      PX_tilt($("#related"));
+      document.addEventListener("px:ready", () => setTimeout(() => PX_fillSnaps($("#related")), 300));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — PROTEXIA Ballistic Protection</title>
+  <meta name="description" content="Ballistic helmets, bullet resistant jackets, ballistic shields and armour panels by PROTEXIA.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira+Stencil+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="products">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs" data-reveal><a href="index.html">Home</a> / Products</div>
+      <h1 class="display" data-split>Armour <span class="grad">Catalogue</span></h1>
+      <p class="lead" data-reveal style="--d:.2s">Helmets, jackets, shields and armour panels, each built to a stated threat level and 19–67% lighter than conventional equivalents. Choose a product to rotate it in 3D and read its full specifications.</p>
+    </div>
+    <div class="ghost-word">Armour</div>
+  </section>
+
+  <section style="padding-bottom:120px">
+    <div class="container">
+      <div class="toolbar" data-reveal>
+        <div class="tabs" id="tabs"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="search" id="q" placeholder="Search by name, level, material…" aria-label="Search products">
+        </label>
+      </div>
+      <div class="grid grid-3" id="grid"></div>
+      <div class="empty" id="empty">No products match your search.</div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band" data-reveal="scale">
+        <div class="glow"></div>
+        <div class="row">
+          <div>
+            <span class="eyebrow">Custom Solutions</span>
+            <h2 class="h2" style="max-width:18ch">Need a custom size, colour or threat level?</h2>
+            <p class="lead" style="margin-top:18px">We make OEM and custom versions of every product for defence contracts, including your unit's colours, markings and sizes.</p>
+          </div>
+          <a href="contact.html" class="btn btn-primary" data-magnetic>Talk to an Engineer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const grid = PX_$("#grid"), tabs = PX_$("#tabs"), q = PX_$("#q"), empty = PX_$("#empty");
+      grid.innerHTML = PX_PRODUCTS.map(PX_card).join("");
+      grid.querySelectorAll(".card").forEach((c, i) => { c.setAttribute("data-reveal", ""); c.style.setProperty("--d", (i % 3) * 0.08 + "s"); });
+      PX_tilt(grid);
+      const cats = [{ id: "all", short: "All" }].concat(PX_CATEGORIES);
+      tabs.innerHTML = cats.map((c) => {
+        const n = c.id === "all" ? PX_PRODUCTS.length : PX_PRODUCTS.filter((p) => p.category === c.id).length;
+        return `<button data-cat="${c.id}">${c.short}<span class="n">${n}</span></button>`;
+      }).join("");
+      let cat = (location.hash || "").slice(1);
+      if (!cats.some((c) => c.id === cat)) cat = "all";
+      function apply() {
+        const term = q.value.trim().toLowerCase();
+        let shown = 0;
+        grid.querySelectorAll(".card").forEach((c) => {
+          const ok = (cat === "all" || c.dataset.cat === cat) && (!term || c.dataset.search.includes(term));
+          c.classList.toggle("hide", !ok);
+          if (ok) { shown++; c.classList.add("in"); }
+        });
+        tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.cat === cat));
+        empty.style.display = shown ? "none" : "block";
+      }
+      tabs.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        cat = b.dataset.cat;
+        history.replaceState(null, "", cat === "all" ? location.pathname : "#" + cat);
+        apply();
+      });
+      q.addEventListener("input", apply);
+      window.addEventListener("hashchange", () => { cat = location.hash.slice(1) || "all"; apply(); });
+      apply();
+      document.addEventListener("px:ready", () => setTimeout(() => PX_fillSnaps(grid), 150));
+    })();
+  </script>
+</body>
+</html>

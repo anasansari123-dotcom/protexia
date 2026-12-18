@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology — PROTEXIA Ballistic Protection</title>
+  <meta name="description" content="How PROTEXIA makes lighter armour: materials, layer engineering, protection levels and ballistic testing at PROTEXIA.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira+Stencil+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="technology">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs" data-reveal><a href="index.html">Home</a> / Technology</div>
+      <h1 class="display" data-split>Science of <span class="grad">Stopping Power</span></h1>
+      <p class="lead" data-reveal style="--d:.2s">How the layers of an armour plate work together. Scroll down to separate a hard plate into its layers.</p>
+    </div>
+    <div class="ghost-word">Layers</div>
+  </section>
+
+  <!-- exploded layers -->
+  <section class="tech-stage" id="techStage">
+    <div class="container tech-sticky">
+      <div class="viewer" id="layerViewer"></div>
+      <div>
+        <span class="eyebrow">Anatomy of a plate</span>
+        <h2 class="h2" style="font-size:clamp(30px,3.4vw,48px)">Six layers,<br>one job</h2>
+        <div class="layers-list" id="techLayers"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- materials -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow">Materials</span><h2 class="h2" data-split>What our armour is made of</h2></div>
+        <p class="lead" data-reveal>We choose the material for each product by the threat it must stop, how much it can weigh, and how long it must last in service.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="mat-card" data-reveal style="--d:0s"><div class="sym">Ar</div><h3>Aramid</h3><p>Woven para-aramid fibre with high tensile strength. Used in helmet shells and soft armour.</p>
+          <div class="bars"><div class="bar-row">Strength<span class="track"><i style="--w:86%"></i></span>86</div><div class="bar-row">Lightness<span class="track"><i style="--w:70%"></i></span>70</div><div class="bar-row">Heat res.<span class="track"><i style="--w:92%"></i></span>92</div></div></div>
+        <div class="mat-card" data-reveal style="--d:.1s"><div class="sym">PE</div><h3>UHMWPE</h3><p>Ultra-high molecular weight polyethylene. It floats in water and gives the best protection for its weight.</p>
+          <div class="bars"><div class="bar-row">Strength<span class="track"><i style="--w:95%"></i></span>95</div><div class="bar-row">Lightness<span class="track"><i style="--w:96%"></i></span>96</div><div class="bar-row">Heat res.<span class="track"><i style="--w:48%"></i></span>48</div></div></div>
+        <div class="mat-card" data-reveal style="--d:.2s"><div class="sym">B₄C</div><h3>Boron Carbide</h3><p>One of the hardest materials made. It breaks up armour-piercing cores when they hit the plate.</p>
+          <div class="bars"><div class="bar-row">Hardness<span class="track"><i style="--w:98%"></i></span>98</div><div class="bar-row">Lightness<span class="track"><i style="--w:80%"></i></span>80</div><div class="bar-row">Multi-hit<span class="track"><i style="--w:62%"></i></span>62</div></div></div>
+        <div class="mat-card" data-reveal style="--d:.3s"><div class="sym">PC</div><h3>Ballistic Glass</h3><p>Glass and polycarbonate laminate that stays clear. Used in shield viewports and helmet visors.</p>
+          <div class="bars"><div class="bar-row">Clarity<span class="track"><i style="--w:94%"></i></span>94</div><div class="bar-row">Strength<span class="track"><i style="--w:72%"></i></span>72</div><div class="bar-row">Spall safe<span class="track"><i style="--w:88%"></i></span>88</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- lightweight -->
+  <section class="section" style="padding-top:40px" id="lighter">
+    <div class="container split" style="align-items:start">
+      <div data-reveal="left">
+        <span class="eyebrow">Weight Engineering</span>
+        <h2 class="h2" data-split>Why our armour is lighter</h2>
+        <p class="lead" style="margin:22px 0 26px">Armour weight depends on the density of the material and how much of it is needed to stop a threat. We build most of our products from UHMWPE, which is about one-eighth the density of steel and is lighter than water.</p>
+        <ul class="feat-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><b>UHMWPE instead of steel.</b> Weight for weight, the fibre is up to 15 times stronger than steel.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><b>Thin ceramic, strong backer.</b> On Level IV plates we use boron carbide, the lightest armour ceramic, only as thick as the threat needs.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><b>Optimised layer count.</b> We test to find the fewest layers that still pass, so no extra weight is added.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><b>Lighter carriers.</b> Laser-cut 500D fabric and minimal hardware reduce the weight of jackets and carriers.</span></li>
+        </ul>
+      </div>
+      <div class="panel" data-reveal="right">
+        <div class="panel-title"><h3>Material density</h3><small>g/cm³ · lower is lighter</small></div>
+        <div class="density" id="density"></div>
+        <div class="calc-out" style="margin-top:30px">
+          <div class="hl"><small>PX-P100 Level III plate</small><b>1.25</b><em>kg</em></div>
+          <div><small>Steel Level III plate</small><b>3.8</b><em>kg</em></div>
+          <div class="big"><small>Weight saved per plate</small><b>67</b><em>% lighter</em></div>
+        </div>
+        <p class="disclaim">Densities are standard published values. Steel plate weight is a typical market figure for the same 250 × 300 mm size.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- levels -->
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow">Protection Levels</span><h2 class="h2" data-split>Choose the right level</h2></div>
+        <p class="lead" data-reveal>Our products are tested against international ballistic standards. The table below is a summary of what each level stops.</p>
+      </div>
+      <div data-reveal style="overflow-x:auto">
+        <table class="levels">
+          <thead><tr><th>Level</th><th>Reference threat</th><th>Velocity</th><th>Typical use</th><th>PROTEXIA products</th></tr></thead>
+          <tbody>
+            <tr><td>IIIA</td><td>.44 Magnum SJHP / 9 mm FMJ</td><td class="mono">436–448 m/s</td><td>Handguns, fragments</td><td>Helmets, jackets, soft panels, S100 shield</td></tr>
+            <tr><td>III</td><td>7.62×51 mm M80 ball</td><td class="mono">847 m/s</td><td>Assault rifles</td><td>P100 plate, S200 shield</td></tr>
+            <tr><td>IV</td><td>.30-06 M2 armour-piercing</td><td class="mono">878 m/s</td><td>Armour-piercing rifle rounds</td><td>P200 ceramic plate, S300, J200 with plates</td></tr>
+            <tr><td>STANAG 2</td><td>7.62×39 mm API BZ</td><td class="mono">695 m/s</td><td>Vehicles, structures</td><td>P400 vehicle panel</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- testing -->
+  <section class="section" style="padding-top:40px">
+    <div class="container split">
+      <div data-reveal="left">
+        <span class="eyebrow">Quality Assurance</span>
+        <h2 class="h2" data-split>Tested in our own range</h2>
+        <p class="lead" style="margin:22px 0 30px">Our in-house ballistic range fires on samples from every production lot. We record V50, back-face deformation and multi-hit results, and each item can be traced back to its lot.</p>
+        <ul class="feat-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Indoor ballistic range with chronographs</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Clay backing for back-face deformation tests</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Environmental tests: heat, cold, water, UV</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>X-ray inspection of ceramic plates</span></li>
+        </ul>
+      </div>
+      <div class="visual-box" data-reveal="right"><canvas id="radar"></canvas></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const $ = PX_$;
+      // exploded layers
+      const v = new PXViewer.Viewer($("#layerViewer"), { autoRotate: false, camZ: 7.2, camY: 0.5, particles: true, particleCount: 500, interactive: true });
+      const layers = PX3D.buildLayers();
+      const holder = new THREE.Group();
+      holder.add(layers);
+      holder.rotation.y = -0.7;
+      holder.rotation.x = 0.1;
+      holder.scale.setScalar(0.95);
+      v.pivot.add(holder);
+      v.current = holder;
+      const desc = ["Water-repellent Cordura cover", "Boron carbide / SiC hex tiles", "Woven aramid catches fragments", "Pressed UHMWPE laminate", "Foam that spreads the blow", "Comfort side, faces the body"];
+      $("#techLayers").innerHTML = layers.userData.layers.map((L, i) =>
+        `<div class="layer-row"><i class="sw" style="background:#${L.color.toString(16).padStart(6, "0")}"></i><div><h4>${L.name}</h4><p>${desc[i]}</p></div><span>0${i + 1}</span></div>`).join("");
+      const rows = document.querySelectorAll("#techLayers .layer-row");
+      const stage = $("#techStage");
+      let target = 0, cur = 0;
+      function onScroll() {
+        const r = stage.getBoundingClientRect();
+        const total = r.height - innerHeight;
+        target = total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0.6;
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      v.onTick = (t, dt) => {
+        cur += (target - cur) * (1 - Math.exp(-dt * 5));
+        const e = Math.min(1, cur * 1.4);
+        layers.userData.setExplode(e);
+        holder.rotation.y = -0.7 + cur * 0.9 + Math.sin(t * 0.4) * 0.05;
+        const active = Math.min(rows.length - 1, Math.floor(cur * rows.length * 1.05));
+        rows.forEach((row, i) => row.classList.toggle("on", i === active && cur > 0.03));
+      };
+
+      // density bars
+      const max = Math.max(...PX_LIGHT.materials.map((m) => m.density));
+      $("#density").innerHTML = PX_LIGHT.materials.map((m) =>
+        `<div class="drow ${m.ours ? "ours" : ""}"><span>${m.name}</span><span class="track"><i style="--w:${(m.density / max) * 100}%"></i>${m.ours ? `<span class="water" style="left:${(1 / max) * 100}%"></span>` : ""}</span><span>${m.density.toFixed(2)}</span></div>`).join("");
+
+      // radar / test-range canvas
+      const c = $("#radar"), g = c.getContext("2d");
+      const DPR = Math.min(devicePixelRatio || 1, 2);
+      let W, H;
+      function size() { const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * DPR; c.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+      new ResizeObserver(size).observe(c); size();
+      let radarVis = false;
+      new IntersectionObserver((e) => (radarVis = e[0].isIntersecting)).observe(c);
+      const hits = Array.from({ length: 9 }, (_, i) => ({ a: Math.random() * Math.PI * 2, r: 0.12 + Math.random() * 0.22, t: i * 0.7 }));
+      (function frame(now) {
+        requestAnimationFrame(frame);
+        if (!radarVis || document.hidden) return;
+        const t = now / 1000, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.42;
+        g.clearRect(0, 0, W, H);
+        g.strokeStyle = "rgba(170,180,150,0.14)"; g.lineWidth = 1;
+        for (let i = 1; i <= 5; i++) { g.beginPath(); g.arc(cx, cy, (R * i) / 5, 0, Math.PI * 2); g.stroke(); }
+        g.beginPath(); g.moveTo(cx - R, cy); g.lineTo(cx + R, cy); g.moveTo(cx, cy - R); g.lineTo(cx, cy + R); g.stroke();
+        const sweep = (t * 1.2) % (Math.PI * 2);
+        const grd = g.createConicGradient ? g.createConicGradient(sweep - 0.9, cx, cy) : null;
+        if (grd) {
+          grd.addColorStop(0, "rgba(111,148,64,0)"); grd.addColorStop(0.14, "rgba(111,148,64,0.35)"); grd.addColorStop(0.1401, "rgba(111,148,64,0)");
+          g.fillStyle = grd; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
+        }
+        hits.forEach((h) => {
+          if (t < h.t) return;
+          const age = (t - h.t) % 6.3;
+          const x = cx + Math.cos(h.a) * h.r * R * 2, y = cy + Math.sin(h.a) * h.r * R * 2;
+          const a = Math.max(0, 1 - age / 6);
+          g.fillStyle = `rgba(242,179,61,${a})`; g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill();
+          if (age < 1) { g.strokeStyle = `rgba(242,179,61,${1 - age})`; g.beginPath(); g.arc(x, y, 4 + age * 30, 0, Math.PI * 2); g.stroke(); }
+        });
+        g.fillStyle = "rgba(170,180,150,0.8)"; g.font = "11px JetBrains Mono, monospace";
+        g.fillText("TEST RANGE · SHOT GROUP ANALYSIS", 20, 28);
+        g.fillStyle = "rgba(61,220,151,0.9)"; g.fillText("V50 ≥ 650 m/s  ·  BFD 18.4 mm  ·  PASS", 20, H - 22);
+      })(0);
+    })();
+  </script>
+</body>
+</html>

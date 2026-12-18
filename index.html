@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROTEXIA — Ballistic Protection Systems</title>
+  <meta name="description" content="PROTEXIA designs and manufactures lightweight ballistic helmets, bullet resistant jackets, ballistic shields and armour panels for armed forces and law enforcement.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira+Stencil+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="chip" data-reveal><span class="dot"></span> Lightweight defence-grade armour</span>
+        <h1 class="display" style="margin-top:26px">
+          <span class="line"><span>Engineered</span></span>
+          <span class="line"><span class="grad">to Stop</span></span>
+          <span class="line"><span class="stroke">What Matters</span></span>
+        </h1>
+        <p class="lead" data-reveal style="--d:.3s">We design and build ballistic helmets, bullet resistant jackets, shields and armour panels that weigh less than conventional armour, without lowering the protection level.</p>
+        <div class="hero-actions" data-reveal style="--d:.45s">
+          <a href="products.html" class="btn btn-primary" data-magnetic>Explore Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="technology.html" class="btn btn-ghost" data-magnetic>Our Technology</a>
+        </div>
+      </div>
+      <div class="hero-stage" data-reveal="scale" style="--d:.2s">
+        <div class="viewer" id="heroViewer"></div>
+        <div class="hero-hud">
+          <div class="gridref">GRID 43R · 4127 8835<br>ALT 1,240 M · OPS READY</div>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="readout r1">Protection <b id="hudLevel">NIJ IIIA</b></div>
+          <div class="readout r2">Model <b id="hudModel">PX-H200</b></div>
+          <div class="readout r3">Weight <b id="hudWeight">1.15 KG</b></div>
+          <div class="hero-switch" id="heroSwitch">
+            <button class="on" data-i="0">Helmet</button>
+            <button data-i="1">Jacket</button>
+            <button data-i="2">Shield</button>
+            <button data-i="3">Plate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint"><i></i>SCROLL</div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Lighter by design</span><span>NIJ 0101.06</span><span>NIJ 0108.01</span><span>Up to 67% lighter than steel</span><span>STANAG 2920</span><span>STANAG 4569</span><span>Aramid</span><span>UHMWPE</span><span>Boron Carbide</span><span>Silicon Carbide</span><span>Ballistic Glass</span>
+      <span>Lighter by design</span><span>NIJ 0101.06</span><span>NIJ 0108.01</span><span>Up to 67% lighter than steel</span><span>STANAG 2920</span><span>STANAG 4569</span><span>Aramid</span><span>UHMWPE</span><span>Boron Carbide</span><span>Silicon Carbide</span><span>Ballistic Glass</span>
+    </div>
+  </div>
+
+  <!-- ============ IMPACT LAB ============ -->
+  <section class="section" style="padding-top:110px">
+    <div class="container impact">
+      <div>
+        <span class="eyebrow">Ballistic Lab</span>
+        <h2 class="h2" data-split>Layered to absorb impact</h2>
+        <div data-mode="helmet">
+          <p class="lead" data-reveal style="margin-top:22px">Helmets are tested on a headform, the same way an approved test lab does it. A 9 mm round hits the shell at about 436 m/s. The composite layers stretch, spread the energy across the shell and catch the bullet, so it never reaches the head.</p>
+          <div class="layers-list" id="layersHelmet" data-reveal>
+            <div class="layer-row"><i class="sw" style="background:#4b5528"></i><div><h4>Anti-IR matte coating</h4><p>Protects the shell and lowers visibility</p></div><span>01</span></div>
+            <div class="layer-row"><i class="sw" style="background:#e3e1da"></i><div><h4>UHMWPE / aramid shell</h4><p>Catches and flattens the bullet</p></div><span>02</span></div>
+            <div class="layer-row"><i class="sw" style="background:#4a5a33"></i><div><h4>Impact liner</h4><p>Absorbs the blunt force of the hit</p></div><span>03</span></div>
+            <div class="layer-row"><i class="sw" style="background:#30343b"></i><div><h4>Comfort pads</h4><p>Keep a safe gap between shell and head</p></div><span>04</span></div>
+          </div>
+        </div>
+        <div data-mode="plate" hidden>
+          <p class="lead" style="margin-top:22px">A rifle round reaches the plate at more than 800 m/s. The ceramic face breaks up the core, the aramid layer catches fragments, and the UHMWPE backer absorbs the remaining energy so it does not reach the wearer.</p>
+          <div class="layers-list" id="layersList">
+            <div class="layer-row"><i class="sw" style="background:#30343b"></i><div><h4>Ceramic strike face</h4><p>Breaks up and blunts the projectile</p></div><span>01</span></div>
+            <div class="layer-row"><i class="sw" style="background:#c9a641"></i><div><h4>Aramid spall layer</h4><p>Catches ceramic fragments</p></div><span>02</span></div>
+            <div class="layer-row"><i class="sw" style="background:#e3e1da"></i><div><h4>UHMWPE backer</h4><p>Absorbs the remaining energy</p></div><span>03</span></div>
+            <div class="layer-row"><i class="sw" style="background:#4a5a33"></i><div><h4>Trauma pad</h4><p>Reduces blunt-force injury</p></div><span>04</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lab" data-reveal="scale">
+        <div class="lab-bar">
+          <div class="lab-tabs" id="labTabs">
+            <button class="on" data-mode="helmet">Helmet test</button>
+            <button data-mode="plate">Plate test</button>
+          </div>
+          <span class="chip"><span class="dot" style="background:#ff4d5e;box-shadow:0 0 10px #ff4d5e"></span>Slow motion</span>
+        </div>
+        <div class="impact-canvas">
+          <div class="lab-pane" data-pane="helmet">
+            <div class="viewer" id="helmetLab"></div>
+            <div class="lab-hud">
+              <span>Headform test · 9 mm FMJ · Level IIIA</span>
+              <span id="hPhase">Target acquired</span>
+            </div>
+            <div class="impact-readout">
+              <div>Velocity<b id="hV">436 m/s</b></div>
+              <div>Penetration<b id="hP">—</b></div>
+              <div>Back-face def.<b id="hB">—</b></div>
+              <div class="ok">Status<b id="hS">ARMED</b></div>
+            </div>
+          </div>
+          <div class="lab-pane" data-pane="plate" hidden>
+            <canvas id="impactCanvas"></canvas>
+            <div class="impact-readout">
+              <div>Velocity<b id="impV">847 m/s</b></div>
+              <div>Threat<b>7.62×51 M80</b></div>
+              <div class="ok">Status<b id="impS">ARMED</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOWCASE ============ -->
+  <section class="section" style="padding-top:60px">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Product Range</span>
+          <h2 class="h2" data-split>Four lines of<br>protection</h2>
+        </div>
+        <p class="lead" data-reveal>Every product is designed, moulded, assembled and tested in our own facility. Scroll to see each range in 3D.</p>
+      </div>
+      <div class="showcase">
+        <div class="showcase-sticky">
+          <div class="showcase-stage">
+            <span class="chip tag" id="showTag">01 / Helmets</span>
+            <div class="viewer" id="showViewer"></div>
+            <div class="bignum" id="showNum">01</div>
+          </div>
+        </div>
+        <div class="showcase-list" id="showList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="stats" data-reveal>
+        <div class="stat"><div class="num"><span data-count="67">0</span><sup>%</sup></div><p>Lighter than a steel Level III plate</p></div>
+        <div class="stat"><div class="num"><span data-count="100">0</span><sup>%</sup></div><p>Lots ballistic-tested before dispatch</p></div>
+        <div class="stat"><div class="num"><span data-count="4">0</span></div><p>Protection levels, from IIIA to IV</p></div>
+        <div class="stat"><div class="num"><span data-count="13">0</span><sup>+</sup></div><p>Products in four categories</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED ============ -->
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Featured</span>
+          <h2 class="h2" data-split>Most requested</h2>
+        </div>
+        <a href="products.html" class="btn btn-ghost" data-magnetic>View all products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="grid grid-3" id="featured"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">How We Build</span>
+          <h2 class="h2" data-split>From fibre to field</h2>
+        </div>
+        <p class="lead" data-reveal>Each lot is traceable from the raw fibre to the item delivered to your unit.</p>
+      </div>
+      <div class="process">
+        <div class="fill"></div>
+        <div class="step" data-reveal style="--d:0s"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20c4-8 12-8 16-16M4 12c3-3 6-4 9-4"/></svg></div><small>STEP 01</small><h4>Materials</h4><p>Aramid, UHMWPE and ceramics from qualified suppliers, inspected on arrival.</p></div>
+        <div class="step" data-reveal style="--d:.1s"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div><small>STEP 02</small><h4>Layering</h4><p>Fabric is cut by CNC and stacked in the layer order each threat level needs.</p></div>
+        <div class="step" data-reveal style="--d:.2s"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="5" y="3" width="14" height="6" rx="1"/><path d="M12 9v6M6 21h12l-2-6H8z"/></svg></div><small>STEP 03</small><h4>Pressing</h4><p>Shells and plates are cured in hydraulic presses under high pressure and heat.</p></div>
+        <div class="step" data-reveal style="--d:.3s"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><small>STEP 04</small><h4>Testing</h4><p>Samples from every lot are fired on to measure V50 and back-face deformation.</p></div>
+        <div class="step" data-reveal style="--d:.4s"><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><small>STEP 05</small><h4>Deployment</h4><p>Items are serialised, documented and delivered with training and after-sales support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIGHTWEIGHT ============ -->
+  <section class="section" id="lightweight" style="padding-top:40px;padding-bottom:20px">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Lightweight by Design</span>
+          <h2 class="h2" data-split>Less weight.<br>Same protection.</h2>
+        </div>
+        <p class="lead" data-reveal>A soldier already carries 25–40 kg on a mission. We use UHMWPE and advanced composites instead of steel and heavy ceramics, so our armour stops the same threats while weighing 19–67% less.</p>
+      </div>
+
+      <div class="light-grid">
+        <div class="panel" data-reveal>
+          <div class="panel-title"><h3>Weight comparison</h3>
+            <div class="wlegend"><span><i style="background:linear-gradient(90deg,#6f9440,#b3d27f)"></i>PROTEXIA</span><span><i style="background:#4f5446"></i>Conventional</span></div>
+          </div>
+          <div class="wcmp" id="wcmp"></div>
+          <div class="calc-out" style="grid-template-columns:repeat(3,1fr);margin-top:30px">
+            <div class="hl"><small>Lighter</small><b>19–67</b><em>%</em></div>
+            <div><small>UHMWPE density</small><b>0.97</b><em>g/cm³</em></div>
+            <div><small>Protection</small><b style="font-size:22px">Same</b><em>NIJ level</em></div>
+          </div>
+        </div>
+
+        <div class="panel" data-reveal style="--d:.1s">
+          <div class="panel-title"><h3>Soldier load calculator</h3><small>Choose the kit</small></div>
+          <div class="calc-items" id="calcItems"></div>
+          <div class="range-row"><span>Unit size</span><b><span id="unitN">1,000</span> soldiers</b></div>
+          <input type="range" class="px-range" id="unitRange" min="10" max="10000" step="10" value="1000" aria-label="Unit size">
+          <div class="calc-out">
+            <div class="hl"><small>PROTEXIA kit</small><b id="cOurs">0</b><em>kg</em></div>
+            <div><small>Conventional kit</small><b id="cConv">0</b><em>kg</em></div>
+            <div><small>Saved per soldier</small><b id="cSave">0</b><em>kg</em></div>
+            <div><small>Lighter by</small><b id="cPct">0</b><em>%</em></div>
+            <div class="big"><small>Total weight removed from your unit</small><b id="cUnit">0</b><em id="cUnitU">tonnes</em></div>
+          </div>
+          <p class="calc-note" id="cNote"></p>
+        </div>
+      </div>
+
+      <div class="benefits">
+        <div class="benefit" data-reveal style="--d:0s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h4>Less fatigue</h4><p>Every kilogram removed means less strain on the back, knees and heart during long patrols.</p></div>
+        <div class="benefit" data-reveal style="--d:.08s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="13" cy="4" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-4 4 1 3 4 3 1"/></svg></div><h4>Faster movement</h4><p>Lighter kit lets soldiers run, climb and take cover faster, which matters most under fire.</p></div>
+        <div class="benefit" data-reveal style="--d:.16s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3c-3 4-6 7-6 11a6 6 0 0012 0c0-4-3-7-6-11z"/></svg></div><h4>Longer missions</h4><p>Weight saved on armour can be used for more water, ammunition or communication equipment.</p></div>
+        <div class="benefit" data-reveal style="--d:.24s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 12V5h8v7"/></svg></div><h4>Floats in water</h4><p>UHMWPE (0.97 g/cm³) is lighter than water, so our polyethylene plates float during river crossings.</p></div>
+      </div>
+      <p class="disclaim">Comparisons use typical market weights for conventional products at the same protection level. Figures are indicative; exact weights depend on size and configuration.</p>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band" data-reveal="scale">
+        <div class="glow"></div>
+        <div class="row">
+          <div>
+            <span class="eyebrow">Procurement</span>
+            <h2 class="h2" style="max-width:16ch">Need armour for your unit?</h2>
+            <p class="lead" style="margin-top:18px">Tell us the threat level, quantity and delivery timeline. Our team will reply with a technical proposal.</p>
+          </div>
+          <a href="contact.html" class="btn btn-primary" data-magnetic>Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
