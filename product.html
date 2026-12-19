@@ -20,10 +20,12 @@
       </div>
       <div class="pd-grid">
         <div class="pd-stage" data-reveal="scale">
-          <div class="pd-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>Drag to rotate · Scroll to zoom</div>
+          <div class="pd-views" id="pdViews" role="tablist" aria-label="Product views"></div>
+          <div class="pd-hint" id="pdHint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>Drag to rotate · Scroll to zoom</div>
           <div class="pd-colorname" id="colorName"></div>
           <div class="viewer" id="pdViewer"></div>
-          <div class="pd-tools">
+          <div class="pd-media" id="pdMedia" hidden></div>
+          <div class="pd-tools" id="pdTools">
             <div class="swatches" id="swatches"></div>
             <div class="icon-btns">
               <button class="icon-btn on" id="btnSpin" title="Auto-rotate"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"/></svg></button>
@@ -98,12 +100,12 @@
       $("#crCat").href = "products.html#" + cat.id;
       $("#crName").textContent = p.code;
       $("#pdCode").textContent = p.code;
-      $("#pdLevel").textContent = "NIJ LEVEL " + p.level;
+      $("#pdLevel").textContent = p.level ? "NIJ LEVEL " + p.level : p.badge || "";
       $("#pdName").textContent = p.name;
       $("#pdTag").textContent = p.tagline;
       $("#pdDesc").textContent = p.description;
       $("#pdQuote").href = "contact.html?product=" + p.id;
-      $("#pdKv").innerHTML = [["Level", p.level], ["Weight", p.weight.split(" (")[0]], ["Material", p.material.split(" ")[0]]]
+      $("#pdKv").innerHTML = (p.kv || [["Level", p.level], ["Weight", p.weight.split(" (")[0]], ["Material", p.material.split(" ")[0]]])
         .map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("");
       if (p.compare) {
         const pct = Math.round((1 - p.wkg / p.compare.kg) * 100), u = p.category === "panels" && p.id === "px-p400" ? " kg/m²" : " kg";
@@ -117,30 +119,58 @@
       } else $("#pdWeight").remove();
       $("#pdFeat").innerHTML = p.features.map((f) => `<li>${PX_ICON.check}<span>${f}</span></li>`).join("");
       $("#pdSpecs").innerHTML = Object.entries(p.specs).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
-      const lvl = p.level.includes("IV") ? "IV" : p.level.includes("III") && !p.level.startsWith("IIIA") ? "III" : "IIIA";
-      $("#pdThreats").innerHTML = (PX_THREATS[lvl] || []).map((t) => `<div class="threat">${t}</div>`).join("");
+      if (p.level) {
+        const lvl = p.level.includes("IV") ? "IV" : p.level.includes("III") && !p.level.startsWith("IIIA") ? "III" : "IIIA";
+        $("#pdThreats").innerHTML = (PX_THREATS[lvl] || []).map((t) => `<div class="threat">${t}</div>`).join("");
+      } else $("#pdThreats").parentElement.remove();
 
-      // 3D viewer
-      const viewer = new PXViewer.Viewer($("#pdViewer"), { interactive: true, zoom: true, camZ: 5.4, camY: 0.35, rotateSpeed: 0.3, particles: true, particleCount: 400 });
-      let color = p.colors[0];
+      // media: photo / video gallery, plus an interactive 3D view when the product has a model
+      const views = (p.gallery || []).slice();
+      if (p.model) views.push({ type: "3d", label: "3D view" });
+      const media = $("#pdMedia"), vEl = $("#pdViewer");
+      let viewer = null, color = p.colors[0];
       function load(instant) {
         viewer.setModel(Object.assign({}, p.model, { color }), { instant });
         $("#colorName").textContent = PX_COLORS[color].name;
         $("#swatches").querySelectorAll(".swatch").forEach((s) => s.classList.toggle("on", s.dataset.c === color));
       }
-      $("#swatches").innerHTML = p.colors.map((c) => `<button class="swatch" data-c="${c}" title="${PX_COLORS[c].name}" style="background:${PX_COLORS[c].hex}"></button>`).join("");
-      $("#swatches").addEventListener("click", (e) => {
-        const s = e.target.closest(".swatch");
-        if (!s || s.dataset.c === color) return;
-        color = s.dataset.c;
-        load(false);
-      });
-      load(true);
-      $("#btnSpin").addEventListener("click", (e) => {
-        viewer.opts.autoRotate = !viewer.opts.autoRotate;
-        e.currentTarget.classList.toggle("on", viewer.opts.autoRotate);
-      });
-      $("#btnReset").addEventListener("click", () => { viewer.rot.x = 0; viewer.rot.y = 0; viewer.rot.vy = 0; viewer.zoom = 1; });
+      function ensureViewer() {
+        if (viewer) return;
+        viewer = new PXViewer.Viewer(vEl, { interactive: true, zoom: true, camZ: 5.4, camY: 0.35, rotateSpeed: 0.3, particles: true, particleCount: 400 });
+        $("#swatches").innerHTML = p.colors.map((c) => `<button class="swatch" data-c="${c}" title="${PX_COLORS[c].name}" style="background:${PX_COLORS[c].hex}"></button>`).join("");
+        $("#swatches").addEventListener("click", (e) => {
+          const s = e.target.closest(".swatch");
+          if (!s || s.dataset.c === color) return;
+          color = s.dataset.c;
+          load(false);
+        });
+        load(true);
+        $("#btnSpin").addEventListener("click", (e) => {
+          viewer.opts.autoRotate = !viewer.opts.autoRotate;
+          e.currentTarget.classList.toggle("on", viewer.opts.autoRotate);
+        });
+        $("#btnReset").addEventListener("click", () => { viewer.rot.x = 0; viewer.rot.y = 0; viewer.rot.vy = 0; viewer.zoom = 1; });
+      }
+      function show(i) {
+        const v = views[i], is3d = v.type === "3d";
+        vEl.hidden = !is3d;
+        media.hidden = is3d;
+        ["#pdTools", "#pdHint", "#colorName"].forEach((s) => { $(s).hidden = !is3d; });
+        if (is3d) { media.innerHTML = ""; ensureViewer(); }
+        else {
+          media.className = "pd-media fit-" + (v.fit || "contain");
+          media.innerHTML = v.type === "video"
+            ? `<video src="${v.src}" ${v.poster ? `poster="${v.poster}"` : ""} autoplay muted loop playsinline controls preload="metadata"></video>`
+            : `<img src="${v.src}" alt="${p.name} — ${v.label}">`;
+        }
+        $("#pdViews").querySelectorAll("button").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i); });
+      }
+      if (views.length > 1) {
+        $("#pdViews").innerHTML = views.map((v, i) => `<button role="tab" data-i="${i}">${v.type === "video" ? "▶ " : ""}${v.label}</button>`).join("");
+        $("#pdViews").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+        $("#pdHint").classList.add("below-views");
+      } else $("#pdViews").remove();
+      if (views.length) show(0);
 
       // related
       let rel = PX_PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id);

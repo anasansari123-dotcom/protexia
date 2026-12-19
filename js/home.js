@@ -5,27 +5,83 @@
   const $ = PX_$;
   const byId = (id) => PX_PRODUCTS.find((p) => p.id === id);
 
-  /* ---------- hero viewer ---------- */
+  /* ---------- product turntable (shared by the hero and the product-range showcase) ----------
+     AI cut-outs on transparent backgrounds, each 1000×1000 with the product fitted to the
+     same box, so every product appears the same size. The active product turns slowly on a
+     rotating display platform, follows the cursor on hover, and spins out / spin in on change.
+     Animations pause whenever the turntable is off screen. */
+  const FINE_PTR = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const PLATFORM = `<div class="tt-platform" aria-hidden="true"><i class="glow"></i><i class="shadow"></i><i class="rim"></i><i class="ticks"></i><i class="dash"></i><i class="arc"></i></div>`;
+  function turntable(root, items) {
+    root.innerHTML = PLATFORM + items.map((s, i) => `
+      <a class="tt-slide" href="${s.href}" tabindex="-1" aria-label="${s.name}">
+        <div class="tt-turn"><div class="tt-spin"><img src="${s.src}" alt="${s.alt || s.name}" ${s.eager && !i ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></div></div>
+        <span class="tt-name">${s.name} <i>→</i></span>
+      </a>`).join("");
+    const els = [...root.querySelectorAll(".tt-slide")];
+    let cur = -1;
+    const restart = (el) => { el.classList.add("reset"); el.offsetWidth; el.classList.remove("reset"); };
+    function set(i) {
+      if (i === cur) return;
+      const prev = els[cur];
+      cur = i;
+      if (prev) {
+        prev.classList.remove("on"); prev.classList.add("out");
+        setTimeout(() => { if (!prev.classList.contains("on")) { prev.classList.add("reset"); prev.classList.remove("out"); prev.offsetWidth; prev.classList.remove("reset"); } }, 750);
+      }
+      const el = els[i];
+      el.classList.remove("out"); restart(el); el.classList.add("on");
+      els.forEach((e, k) => { e.tabIndex = k === i ? 0 : -1; });
+    }
+    if (FINE_PTR) {
+      let r = null, queued = false, px = 0, py = 0;
+      const apply = () => {
+        queued = false;
+        if (!r) return;
+        const x = Math.max(0, Math.min(1, (px - r.left) / r.width)), y = Math.max(0, Math.min(1, (py - r.top) / r.height));
+        root.style.setProperty("--ry", ((x - 0.5) * 50).toFixed(1) + "deg");
+        root.style.setProperty("--rx", ((0.5 - y) * 14).toFixed(1) + "deg");
+      };
+      root.addEventListener("pointerenter", () => { r = root.getBoundingClientRect(); root.classList.add("tracking"); });
+      root.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(apply); } }, { passive: true });
+      root.addEventListener("pointerleave", () => { r = null; root.classList.remove("tracking"); root.style.setProperty("--ry", "0deg"); root.style.setProperty("--rx", "0deg"); });
+    }
+    new IntersectionObserver((e) => root.classList.toggle("idle", !e[0].isIntersecting), { rootMargin: "80px 0px" }).observe(root);
+    // decode every product image ahead of time, so the first spin-in never stalls on a decode
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
+    const predecode = () => idle(() => root.querySelectorAll("img").forEach((im) => {
+      im.loading = "eager";
+      if (im.decode) im.decode().catch(() => {});
+    }), { timeout: 2500 });
+    if (document.readyState === "complete") predecode(); else window.addEventListener("load", predecode, { once: true });
+    return { set };
+  }
+
+  /* ---------- hero ---------- */
   const heroSet = [
-    { p: byId("px-h200"), color: "coyote" },
-    { p: byId("px-j200"), color: "ranger" },
-    { p: byId("px-s100"), color: "black" },
-    { p: byId("px-p200"), color: "black" }
+    { p: byId("px-h200"), src: "assets/products/hero-helmet.webp" },
+    { p: byId("px-c300"), src: "assets/products/hero-carrier.webp" },
+    { p: byId("px-s400"), src: "assets/products/hero-smart-shield.webp" },
+    { p: byId("px-j100"), src: "assets/products/hero-jacket.webp" },
+    { p: byId("px-p200"), src: "assets/products/hero-plate.webp" }
   ];
-  const hero = new PXViewer.Viewer($("#heroViewer"), { particles: true, hud: true, camZ: 6.2, camY: 0.6, rotateSpeed: 0.35, interactive: true });
-  let hi = 0, heroTimer;
-  function setHero(i, instant) {
+  const heroTT = turntable($("#heroSlides"), heroSet.map((s) => ({ src: s.src, href: "product.html?id=" + s.p.id, name: s.p.name, eager: true })));
+  const stage = $("#heroSlides").parentElement;
+  let hi = -1, heroTimer, heroHover = false;
+  function setHero(i) {
     hi = i;
     const s = heroSet[i];
-    hero.setModel(Object.assign({}, s.p.model, { color: s.color }), { instant });
+    heroTT.set(i);
     $("#hudLevel").textContent = "NIJ " + s.p.level.split(" ")[0];
     $("#hudModel").textContent = s.p.code;
     $("#hudWeight").textContent = s.p.weight.split(" ")[0].toUpperCase() + " " + (s.p.weight.split(" ")[1] || "").toUpperCase();
     document.querySelectorAll("#heroSwitch button").forEach((b, k) => b.classList.toggle("on", k === i));
     clearTimeout(heroTimer);
-    heroTimer = setTimeout(() => setHero((hi + 1) % heroSet.length), 7000);
+    if (!heroHover) heroTimer = setTimeout(() => setHero((hi + 1) % heroSet.length), 7000);
   }
-  setHero(0, true);
+  setHero(0);
+  stage.addEventListener("pointerenter", () => { heroHover = true; clearTimeout(heroTimer); });
+  stage.addEventListener("pointerleave", () => { heroHover = false; clearTimeout(heroTimer); heroTimer = setTimeout(() => setHero((hi + 1) % heroSet.length), 4000); });
   $("#heroSwitch").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (b) setHero(+b.dataset.i);
@@ -96,23 +152,32 @@
 
   /* ---------- showcase ---------- */
   const list = $("#showList");
-  list.innerHTML = PX_CATEGORIES.map((c, i) => {
+  // the 3D showcase covers the armour ranges; logistics has its own section with video
+  const SHOW_CATS = PX_CATEGORIES.filter((c) => c.model);
+  list.innerHTML = SHOW_CATS.map((c, i) => {
     const items = PX_PRODUCTS.filter((p) => p.category === c.id).slice(0, 4).map((p) => `<li>${p.name} <span class="level" style="margin-left:auto">${p.level}</span></li>`).join("");
     return `<div class="cat-block ${i === 0 ? "on" : ""}" data-i="${i}">
-      <span class="num">${c.num} / 04</span>
+      <span class="num">${c.num} / ${String(SHOW_CATS.length).padStart(2, "0")}</span>
       <h3>${c.name}</h3>
       <p>${c.blurb}</p>
       <ul>${items}</ul>
       <div><a href="products.html#${c.id}" class="btn btn-ghost btn-sm">Explore ${c.short} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>`;
   }).join("");
-  const show = new PXViewer.Viewer($("#showViewer"), { interactive: true, camZ: 5.6, camY: 0.4, rotateSpeed: 0.4 });
+  // one representative product per range, same cut-outs and turntable as the hero
+  const SHOW_IMG = {
+    helmets: { id: "px-h200", src: "assets/products/hero-helmet.webp" },
+    "body-armour": { id: "px-c300", src: "assets/products/hero-carrier.webp" },
+    shields: { id: "px-s400", src: "assets/products/hero-smart-shield.webp" },
+    panels: { id: "px-p200", src: "assets/products/hero-plate.webp" }
+  };
+  const show = turntable($("#showTT"), SHOW_CATS.map((c) => ({ src: SHOW_IMG[c.id].src, href: "products.html#" + c.id, name: "Explore " + c.name, alt: byId(SHOW_IMG[c.id].id).name })));
   let curCat = -1;
   function setCat(i) {
     if (i === curCat) return;
     curCat = i;
-    const c = PX_CATEGORIES[i];
-    show.setModel(c.model, { instant: curCat === -1 });
+    const c = SHOW_CATS[i];
+    show.set(i);
     $("#showTag").textContent = `${c.num} / ${c.short}`;
     $("#showNum").textContent = c.num;
     document.querySelectorAll(".cat-block").forEach((b, k) => b.classList.toggle("on", k === i));
@@ -124,11 +189,22 @@
   document.querySelectorAll(".cat-block").forEach((b) => sio.observe(b));
 
   /* ---------- featured ---------- */
-  const feat = ["px-h200", "px-j200", "px-s100", "px-p200", "px-h300", "px-s300"].map(byId);
+  const feat = ["px-h200", "px-c300", "px-s400", "px-j100", "px-p200", "px-s100"].map(byId);
   $("#featured").innerHTML = feat.map(PX_card).join("");
   $("#featured").querySelectorAll(".card").forEach((c, i) => { c.setAttribute("data-reveal", ""); c.style.setProperty("--d", (i % 3) * 0.1 + "s"); });
   PX_tilt($("#featured"));
   document.addEventListener("px:ready", () => setTimeout(() => PX_fillSnaps($("#featured")), 200));
+
+  /* ---------- foldable container video: play only while on screen ---------- */
+  const fcv = $("#fcVideo");
+  if (fcv) {
+    new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (e.isIntersecting && !PX_reduced) { if (fcv.preload === "none") fcv.preload = "auto"; fcv.play().catch(() => {}); }
+        else fcv.pause();
+      });
+    }, { threshold: 0.35 }).observe(fcv);
+  }
 
   /* ---------- impact lab (2D canvas) ---------- */
   const cv = $("#impactCanvas"), ctx = cv.getContext("2d");

@@ -1,8 +1,12 @@
 /* =========================================================
    PROTEXIA — site content & product catalogue
    Edit this file to change products, specs and contact info.
-   To use a real product photo instead of the 3D render, set
-   `image: "assets/products/your-photo.jpg"` on a product.
+   Real product media (optional, per product):
+     image:   "assets/products/photo.jpg"  → used on cards instead of the 3D render
+     fit:     "cover"                      → photo fills the card (default: "contain", for cut-outs)
+     gallery: [{ type: "image" | "video", src, poster, label, fit }]
+              → shown on the product page; a "3D" tab is added when `model` is set
+     badge:   text shown instead of the NIJ level (for non-armour products)
    ========================================================= */
 
 window.PX_CONTACT = {
@@ -79,6 +83,14 @@ window.PX_CATEGORIES = [
     num: "04",
     model: { type: "panel", opts: { kind: "ceramic" }, color: "black" },
     blurb: "Hard plates in polyethylene and ceramic, soft armour panels, and modular panels for vehicles, bunkers and structures."
+  },
+  {
+    id: "logistics",
+    name: "Defence Logistics",
+    short: "Logistics",
+    num: "05",
+    model: null,
+    blurb: "Foldable composite shipping containers for rapid deployment of stores, equipment and field infrastructure. Supplied to defence customers only."
   }
 ];
 
@@ -100,13 +112,18 @@ window.PX_PRODUCTS = [
     id: "px-h200", code: "PX-H200", category: "helmets",
     wkg: 1.15, compare: { name: "Typical aramid high-cut helmet", kg: 1.45 },
     name: "High-Cut Tactical Helmet",
-    tagline: "Lightweight high-cut helmet for special forces.",
+    tagline: "Rail-equipped high-cut helmet, NVG ready.",
+    image: "assets/products/helmet-high-cut.webp",
+    gallery: [
+      { type: "image", src: "assets/products/helmet-high-cut.webp", label: "Helmet", fit: "cutout" },
+      { type: "image", src: "assets/products/helmet-nvg.webp", label: "With NVG", fit: "cutout" }
+    ],
     model: { type: "helmet", opts: { cut: "high" } },
     colors: ["coyote", "olive", "black", "ranger"],
     level: "IIIA", weight: "1.15 kg", material: "UHMWPE",
-    description: "The high-cut shell leaves room for communication headsets. It is made from UHMWPE, which weighs less than aramid for the same protection, and has side accessory rails, a front NVG shroud and loop panels for IFF and markers.",
-    features: ["High-cut for headset integration", "Side ARC accessory rails", "Front NVG shroud (bolt-on)", "Loop panels for IFF / patches", "Dial-fit occipital harness"],
-    specs: { "Protection level": "NIJ 0101.06 Level IIIA", "Shell material": "UHMWPE", "Weight (size L)": "1.15 kg", "V50 (1.1 g FSP)": "≥ 680 m/s", "Back-face deformation": "< 20 mm", "Accessories": "Rails · NVG shroud · Loop" }
+    description: "A high-cut ballistic helmet in Coyote Tan with a UHMWPE shell, which weighs less than aramid for the same protection. The raised cut above the ears leaves room for communication headsets. Moulded side accessory rails take lights, cameras and counterweights, and the front mount accepts a standard NVG mount and night-vision monocular or binocular. A 4-point harness with chin cup and quick-release buckle keeps the helmet stable during movement.",
+    features: ["High-cut profile for headset integration", "Moulded side accessory rails (both sides)", "Front NVG mount interface, shroud bolt-on", "4-point retention with chin cup and quick-release buckle", "Padded comfort liner, removable and washable", "Shown with optional NVG mount and monocular (sold separately)"],
+    specs: { "Protection level": "NIJ 0101.06 Level IIIA", "Shell material": "UHMWPE", "Shell colour": "Coyote Tan (Olive, Black, Ranger Green on order)", "Weight (size L)": "1.15 kg", "V50 (1.1 g FSP)": "≥ 680 m/s", "Back-face deformation": "< 20 mm", "Retention": "4-point harness, chin cup, quick-release", "Accessories": "Side rails · NVG mount · Loop panels" }
   },
   {
     id: "px-h300", code: "PX-H300", category: "helmets",
@@ -127,11 +144,13 @@ window.PX_PRODUCTS = [
     wkg: 2.4, compare: { name: "Typical IIIA concealable jacket", kg: 3 },
     name: "Concealable Bullet Resistant Jacket",
     tagline: "Slim jacket that can be worn under a uniform.",
+    image: "assets/products/vest-concealable-card.jpg", fit: "cover",
+    gallery: [{ type: "image", src: "assets/products/vest-concealable.jpg", label: "Front", fit: "contain" }],
     model: { type: "vest", opts: { concealable: true } },
-    colors: ["black", "navy", "white", "grey"],
+    colors: ["white", "black", "navy", "grey"],
     level: "IIIA", weight: "2.4 kg", material: "Aramid / UD-PE soft armour",
-    description: "A low-profile jacket that can be worn under a uniform or civilian clothing, for VIP protection and intelligence duties. The soft armour panels are flexible, breathable and anatomically shaped so they can be worn all day.",
-    features: ["Wear under uniform or civilian clothes", "Breathable mesh carrier", "Adjustable elastic side straps", "Removable, washable carrier", "Trauma pad pocket"],
+    description: "A low-profile anti-ballistic jacket that is worn under a uniform or civilian clothing, for VIP protection and intelligence duties. The white carrier stays invisible under a shirt. Hook-and-loop shoulder straps and double elastic side straps adjust the fit, and the soft armour panels are flexible, breathable and anatomically shaped so they can be worn all day.",
+    features: ["Wear under uniform or civilian clothes", "Hook-and-loop adjustable shoulder straps", "Double elastic side straps for a close fit", "Breathable, removable and washable carrier", "Trauma pad pocket"],
     specs: { "Protection level": "NIJ 0101.06 Level IIIA", "Coverage area": "0.52 m² (front + back)", "Weight (size L)": "2.4 kg", "Panel thickness": "8 mm", "Sizes": "S – 3XL, custom", "Carrier fabric": "Coolmax mesh" }
   },
   {
@@ -149,14 +168,16 @@ window.PX_PRODUCTS = [
   {
     id: "px-c300", code: "PX-C300", category: "body-armour",
     wkg: 1.3, compare: { name: "Typical plate carrier", kg: 1.8 },
-    name: "Modular Plate Carrier",
-    tagline: "Light carrier for fast assault teams.",
+    name: "Tactical Plate Carrier",
+    tagline: "Mission-ready carrier with magazine pouches.",
+    image: "assets/products/plate-carrier-card.jpg", fit: "cover",
+    gallery: [{ type: "image", src: "assets/products/plate-carrier.jpg", label: "Front", fit: "contain" }],
     model: { type: "vest", opts: { molle: true, pouches: true } },
-    colors: ["coyote", "ranger", "olive", "black"],
+    colors: ["olive", "coyote", "ranger", "black"],
     level: "III / IV", weight: "1.3 kg (empty)", material: "500D Cordura",
-    description: "A light plate carrier made from 500D Cordura with a laser-cut MOLLE platform. It holds SAPI-pattern hard plates front and back, and has an elastic cummerbund and padded shoulders.",
-    features: ["Laser-cut MOLLE platform", "Elastic cummerbund with side plate pockets", "Padded shoulder straps", "Drag handle", "Hydration-ready back panel"],
-    specs: { "Accepts plates": "SAPI M / L, 250 × 300 mm", "Protection": "Level III / IV (with plates)", "Empty weight": "1.3 kg", "Fabric": "500D Cordura, IR-treated", "Sizes": "M · L · XL", "Side plates": "150 × 200 mm" }
+    description: "A tactical plate carrier in Olive made from 500D Cordura. It holds SAPI-pattern hard plates front and back. The front has a large hook-and-loop panel for ID and unit patches above rows of MOLLE webbing, and it is supplied with two double rifle-magazine pouches and side utility pouches, so the carrier is ready for a mission straight out of the box.",
+    features: ["Front hook-and-loop panel for ID / unit patches", "Full MOLLE / PALS webbing front and sides", "2 × double rifle-magazine pouches included", "Side utility and admin pouches", "Adjustable padded shoulder straps", "Cummerbund with side plate pockets"],
+    specs: { "Accepts plates": "SAPI M / L, 250 × 300 mm", "Protection": "Level III / IV (with plates)", "Empty weight": "1.3 kg (without pouches)", "Fabric": "500D Cordura, IR-treated", "Pouches supplied": "2 × double magazine, side utility", "Sizes": "M · L · XL", "Side plates": "150 × 200 mm" }
   },
 
   /* ---------------- SHIELDS ---------------- */
@@ -196,6 +217,22 @@ window.PX_PRODUCTS = [
     features: ["Protects 2–3 operators", "Dual ballistic viewports", "Puncture-proof all-terrain wheels", "Folding frame for transport", "Firing port option"],
     specs: { "Protection level": "NIJ Level IV", "Size": "800 × 1350 mm", "Weight": "68 kg", "Viewports": "2 × 280 × 90 mm", "Wheels": "Solid PU, 250 mm", "Material": "Steel + ceramic hybrid" }
   },
+  {
+    id: "px-s400", code: "PX-S400", category: "shields",
+    name: "Smart Ballistic Shield",
+    tagline: "Thermal and HD vision built into the shield.",
+    image: "assets/products/smart-shield-card.jpg", fit: "cover",
+    gallery: [
+      { type: "image", src: "assets/products/smart-shield.jpg", label: "Smart display" },
+      { type: "image", src: "assets/products/shield-panel.jpg", label: "Shield body" }
+    ],
+    model: null, // no 3D: the generic shield model has a glass viewport, this one has a camera display
+    colors: [],
+    level: "III", weight: "On request", material: "Composite + electronics",
+    description: "A body-profile ballistic shield with a built-in surveillance display. Instead of a glass viewport, two side-mounted cameras with LED illuminators feed a sealed screen at the top of the shield, so the operator sees what is ahead without exposing their head. The display shows a thermal view and an HD day/night view side by side, with compass heading, target marker and status readouts. Shoulder cut-outs let the operator aim past the shield edge.",
+    features: ["Split-screen thermal + HD vision display", "Twin side cameras with LED illuminators", "Compass heading and target marker overlay", "Photo and video capture for evidence", "Shoulder cut-outs for weapon and viewing", "6-point rear mounting for handle and arm brace"],
+    specs: { "Protection level": "NIJ Level III", "Display": "Sealed wide-format screen, top-mounted", "Imaging": "Thermal + HD day/night, side by side", "Thermal scale": "−20 °C to +60 °C", "Cameras": "2 × side-mounted, with LED light", "On-screen data": "Compass · battery · Wi-Fi · temperature", "Recording": "Photo / video", "Weight": "On request" }
+  },
 
   /* ---------------- PANELS ---------------- */
   {
@@ -214,6 +251,7 @@ window.PX_PRODUCTS = [
     id: "px-p200", code: "PX-P200", category: "panels",
     wkg: 2.6, compare: { name: "Alumina ceramic Level IV plate", kg: 3.4 },
     name: "Ceramic Armour Plate · Level IV",
+    image: "assets/products/hero-plate.webp",
     tagline: "Ceramic plate that stops armour-piercing rounds.",
     model: { type: "panel", opts: { kind: "ceramic" } },
     colors: ["black", "olive", "coyote"],
@@ -245,5 +283,36 @@ window.PX_PRODUCTS = [
     description: "Modular bolt-on panels for adding armour to patrol vehicles, sentry posts and bunkers. A layer of hexagonal ceramic tiles sits in front of a steel or polyethylene backing, so a damaged tile can be replaced without replacing the whole panel.",
     features: ["Hex ceramic tile strike face", "Steel or PE backing options", "Bolt-on modular mounting", "Replaceable damaged tiles", "Custom cut to vehicle profile"],
     specs: { "Protection": "STANAG 4569 Level 2 / NIJ IV", "Areal density": "38 kg/m²", "Panel size": "Custom (max 1200 × 800 mm)", "Thickness": "32 mm", "Strike face": "Al₂O₃ hex tiles", "Mounting": "M10 bolt pattern" }
+  },
+
+  /* ---------------- DEFENCE LOGISTICS ---------------- */
+  {
+    id: "px-fc20", code: "PX-FC20", category: "logistics",
+    name: "20 ft Foldable Shipping Container",
+    tagline: "GFRP composite walls. Unfolds and locks in 5–10 minutes.",
+    image: "assets/products/foldable-container-card.jpg", fit: "cover",
+    gallery: [
+      { type: "video", src: "assets/products/foldable-container.mp4", poster: "assets/products/foldable-container.jpg", label: "Video" },
+      { type: "image", src: "assets/products/foldable-container-specs.jpg", label: "Dimensions", fit: "contain" },
+      { type: "image", src: "assets/products/foldable-container.jpg", label: "Exterior", fit: "contain" }
+    ],
+    model: null,
+    colors: [],
+    level: null, badge: "DEFENCE ONLY",
+    weight: "2,800–3,200 kg (tare)", material: "GFRP composite walls",
+    kv: [["Size", "20 ft"], ["Deploy", "5–10 min"], ["Payload", "30 t"]],
+    description: "A 20 ft shipping container with glass-fibre reinforced polymer (GFRP) composite walls and an internal folding frame. Folded flat, it takes a fraction of the space of a standard container for transport and storage, and returns more empty containers per truck, ship or aircraft load. In the field it unfolds and locks in 5–10 minutes, with full-height double doors and the same external dimensions as an ISO 20 ft container, so it fits existing handling equipment. Supplied for defence use only.",
+    features: ["Folds flat for transport and storage", "Unfold / lock deployment in 5–10 minutes", "GFRP composite walls: corrosion-free, non-rusting", "Internal X-braced folding frame", "Full-height double cargo doors with locking bars", "Standard 20 ft footprint for existing handling equipment"],
+    specs: {
+      "External (L × W × H)": "6058 × 2438 × 2591 mm (20 ft × 8 ft × 8 ft 6 in)",
+      "Internal (L × W × H)": "5898 × 2270 × 2350 mm",
+      "Internal volume": "≈ 31.5 m³",
+      "Tare weight (approx.)": "2,800 – 3,200 kg",
+      "Gross weight (max.)": "33,200 kg",
+      "Payload capacity": "Up to 30,000 kg",
+      "Wall material": "GFRP composite",
+      "Deployment time": "5 – 10 minutes (unfold / lock)",
+      "Availability": "Defence customers only"
+    }
   }
 ];

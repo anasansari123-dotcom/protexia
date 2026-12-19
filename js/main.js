@@ -327,10 +327,10 @@
   window.PX_card = function (p) {
     const cat = PX_CATEGORIES.find((c) => c.id === p.category);
     return `
-      <a class="card" href="product.html?id=${p.id}" data-cat="${p.category}" data-search="${(p.name + " " + p.code + " " + p.material + " " + p.level + " " + (cat ? cat.name : "")).toLowerCase()}">
-        <div class="card-media skeleton">
+      <a class="card" href="product.html?id=${p.id}" data-cat="${p.category}" data-search="${(p.name + " " + p.code + " " + p.material + " " + (p.level || p.badge || "") + " " + (cat ? cat.name : "")).toLowerCase()}">
+        <div class="card-media skeleton${p.image && p.fit === "cover" ? " photo" : ""}">
           <span class="code">${p.code}</span>
-          <span class="level">LVL ${p.level}</span>
+          <span class="level">${p.level ? "LVL " + p.level : p.badge || ""}</span>
           <img data-snap="${p.id}" alt="${p.name}" loading="lazy">
         </div>
         <div class="card-body">
@@ -351,7 +351,7 @@
     const p = PX_PRODUCTS.find((x) => x.id === img.dataset.snap);
     if (!p) return Promise.resolve();
     img.onload = () => { img.parentElement.classList.remove("skeleton"); img.classList.add("loaded"); };
-    if (p.image) { img.src = p.image; return Promise.resolve(); }
+    if (p.image || !p.model) { if (p.image) img.src = p.image; return Promise.resolve(); }
     return PXViewer.snapshotAsync(Object.assign({}, p.model, { color: p.colors[0] }), 640, 560)
       .then((url) => { img.src = url; }).catch((err) => console.warn(err));
   }
@@ -376,7 +376,7 @@
     $$("img[data-snap]", root).filter((i) => !i.src && !i.dataset.q).forEach((i) => {
       i.dataset.q = "1";
       const p = PX_PRODUCTS.find((x) => x.id === i.dataset.snap);
-      const hit = p && !p.image && PXViewer.cachedSnapshot(Object.assign({}, p.model, { color: p.colors[0] }), 640, 560);
+      const hit = p && !p.image && p.model && PXViewer.cachedSnapshot(Object.assign({}, p.model, { color: p.colors[0] }), 640, 560);
       if (hit) { i.onload = () => { i.parentElement.classList.remove("skeleton"); i.classList.add("loaded"); }; i.src = hit; }
       else snapIO.observe(i);
     });

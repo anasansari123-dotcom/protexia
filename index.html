@@ -30,7 +30,7 @@
         </div>
       </div>
       <div class="hero-stage" data-reveal="scale" style="--d:.2s">
-        <div class="viewer" id="heroViewer"></div>
+        <div class="hero-slides tt" id="heroSlides" aria-live="polite"></div>
         <div class="hero-hud">
           <div class="gridref">GRID 43R · 4127 8835<br>ALT 1,240 M · OPS READY</div>
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -39,9 +39,10 @@
           <div class="readout r3">Weight <b id="hudWeight">1.15 KG</b></div>
           <div class="hero-switch" id="heroSwitch">
             <button class="on" data-i="0">Helmet</button>
-            <button data-i="1">Jacket</button>
+            <button data-i="1">Carrier</button>
             <button data-i="2">Shield</button>
-            <button data-i="3">Plate</button>
+            <button data-i="3">Jacket</button>
+            <button data-i="4">Plate</button>
           </div>
         </div>
       </div>
@@ -131,7 +132,7 @@
         <div class="showcase-sticky">
           <div class="showcase-stage">
             <span class="chip tag" id="showTag">01 / Helmets</span>
-            <div class="viewer" id="showViewer"></div>
+            <div class="tt" id="showTT"></div>
             <div class="bignum" id="showNum">01</div>
           </div>
         </div>
@@ -147,7 +148,7 @@
         <div class="stat"><div class="num"><span data-count="67">0</span><sup>%</sup></div><p>Lighter than a steel Level III plate</p></div>
         <div class="stat"><div class="num"><span data-count="100">0</span><sup>%</sup></div><p>Lots ballistic-tested before dispatch</p></div>
         <div class="stat"><div class="num"><span data-count="4">0</span></div><p>Protection levels, from IIIA to IV</p></div>
-        <div class="stat"><div class="num"><span data-count="13">0</span><sup>+</sup></div><p>Products in four categories</p></div>
+        <div class="stat"><div class="num"><span data-count="15">0</span><sup>+</sup></div><p>Products in five categories</p></div>
       </div>
     </div>
   </section>
@@ -163,6 +164,44 @@
         <a href="products.html" class="btn btn-ghost" data-magnetic>View all products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="grid grid-3" id="featured"></div>
+    </div>
+  </section>
+
+  <!-- ============ DEFENCE LOGISTICS ============ -->
+  <section class="section" id="container" style="padding-top:40px">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">New · Defence Logistics</span>
+          <h2 class="h2" data-split>Foldable<br>shipping container</h2>
+        </div>
+        <p class="lead" data-reveal>A 20 ft container with GFRP composite walls that folds flat for transport and unfolds in the field in minutes. Same footprint as a standard ISO container, so it works with the handling equipment you already have.</p>
+      </div>
+      <div class="fc-grid">
+        <div class="fc-video" data-reveal="scale">
+          <video id="fcVideo" src="assets/products/foldable-container.mp4" poster="assets/products/foldable-container.jpg" muted loop playsinline preload="none" aria-label="Foldable shipping container: unfolding sequence and dimensions"></video>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <span class="fc-tag">PX-FC20 · Defence only</span>
+        </div>
+        <div class="fc-info" data-reveal style="--d:.1s">
+          <div class="fc-stats">
+            <div><small>Deployment</small><b>5–10<em>min</em></b></div>
+            <div><small>Payload</small><b>30,000<em>kg</em></b></div>
+            <div><small>Internal volume</small><b>31.5<em>m³</em></b></div>
+            <div><small>Gross weight (max.)</small><b>33,200<em>kg</em></b></div>
+          </div>
+          <table class="spec-table fc-dims">
+            <tr><td>External (L × W × H)</td><td>6058 × 2438 × 2591 mm</td></tr>
+            <tr><td>Internal (L × W × H)</td><td>5898 × 2270 × 2350 mm</td></tr>
+            <tr><td>Tare weight (approx.)</td><td>2,800 – 3,200 kg</td></tr>
+            <tr><td>Walls</td><td>GFRP composite</td></tr>
+          </table>
+          <div class="fc-actions">
+            <a href="product.html?id=px-fc20" class="btn btn-primary" data-magnetic>Full specifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="contact.html?product=px-fc20" class="btn btn-ghost" data-magnetic>Request a Quote</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
