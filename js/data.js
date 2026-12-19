@@ -2,7 +2,7 @@
    PROTEXIA — site content & product catalogue
    Edit this file to change products, specs and contact info.
    Real product media (optional, per product):
-     image:   "assets/products/photo.jpg"  → used on cards instead of the 3D render
+     image:   "assets/products/photo.jpg"  → card picture for products without a 3D model
      fit:     "cover"                      → photo fills the card (default: "contain", for cut-outs)
      gallery: [{ type: "image" | "video", src, poster, label, fit }]
               → shown on the product page; a "3D" tab is added when `model` is set
