@@ -270,9 +270,23 @@
       this.camera.updateProjectionMatrix();
     }
 
+    /* build a model ahead of time and compile its shaders, so switching to it later
+       costs no geometry build or shader compile (the usual cause of a switch hitch) */
+    prepare(spec) {
+      const o = window.PX3D.build(spec);
+      o.userData.baseScale = o.scale.x;
+      o.userData.cached = true;
+      o.scale.setScalar(o.userData.baseScale * 0.001);
+      // one invisible-size draw uploads buffers and builds shadow-pass shaders too
+      this.pivot.add(o);
+      try { this.renderer.compile(this.scene, this.camera); this.renderer.render(this.scene, this.camera); } catch (e) { /* ignore */ }
+      this.pivot.remove(o);
+      return o;
+    }
+
     setModel(spec, { instant = false } = {}) {
-      const next = window.PX3D.build(spec);
-      next.userData.baseScale = next.scale.x;
+      const next = spec && spec.isObject3D ? spec : window.PX3D.build(spec);
+      if (next.userData.baseScale == null) next.userData.baseScale = next.scale.x;
       // finish any running transition: drop everything except the model currently shown
       if (this.transition) {
         const keep = this.transition.next;
@@ -282,6 +296,11 @@
         keep.position.y = 0;
       }
       [...this.pivot.children].forEach((c) => { if (c !== this.current) this._dispose(c); });
+      if (next === this.current) return next;
+      if (next.parent) next.parent.remove(next);
+      next.rotation.y = 0;
+      next.position.y = 0;
+      next.scale.setScalar(next.userData.baseScale);
       if (this.current && !instant) {
         this.transition = { t: 0, old: this.current, next };
         next.scale.setScalar(next.userData.baseScale * 0.001);
@@ -295,6 +314,7 @@
 
     _dispose(obj) {
       this.pivot.remove(obj);
+      if (obj.userData.cached) return; // reused later, keep its GPU buffers
       obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
     }
 
@@ -329,16 +349,20 @@
       // transitions
       if (this.transition) {
         const tr = this.transition;
-        tr.t = Math.min(1, tr.t + dt * 1.8);
-        const e = tr.t < 0.5 ? 4 * tr.t ** 3 : 1 - Math.pow(-2 * tr.t + 2, 3) / 2;
+        tr.t = Math.min(1, tr.t + dt * 1.25);
+        // old model leaves during the first 60%, new one arrives over the last 70%:
+        // a short overlap reads as one continuous motion instead of pop-out / pop-in
+        const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2);
+        const eo = ease(tr.t / 0.6);
+        const en = 1 - Math.pow(1 - Math.max(0, Math.min(1, (tr.t - 0.3) / 0.7)), 3);
         const ob = tr.old.userData.baseScale;
-        tr.old.scale.setScalar(ob * Math.max(0.001, 1 - e));
-        tr.old.rotation.y = e * 2.2;
-        tr.old.position.y = e * 0.6;
+        tr.old.scale.setScalar(ob * Math.max(0.001, 1 - eo));
+        tr.old.rotation.y = eo * 1.4;
+        tr.old.position.y = eo * 0.35;
         const nb = tr.next.userData.baseScale;
-        tr.next.scale.setScalar(nb * Math.max(0.001, e));
-        tr.next.rotation.y = (1 - e) * -2.2;
-        tr.next.position.y = (1 - e) * -0.6;
+        tr.next.scale.setScalar(nb * Math.max(0.001, en));
+        tr.next.rotation.y = (1 - en) * -1.4;
+        tr.next.position.y = (1 - en) * -0.35;
         if (tr.t >= 1) {
           this._dispose(tr.old);
           tr.next.rotation.y = 0;

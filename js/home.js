@@ -5,86 +5,52 @@
   const $ = PX_$;
   const byId = (id) => PX_PRODUCTS.find((p) => p.id === id);
 
-  /* ---------- product turntable (shared by the hero and the product-range showcase) ----------
-     AI cut-outs on transparent backgrounds, each 1000×1000 with the product fitted to the
-     same box, so every product appears the same size. The active product turns slowly on a
-     rotating display platform, follows the cursor on hover, and spins out / spin in on change.
-     Animations pause whenever the turntable is off screen. */
-  const FINE_PTR = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const PLATFORM = `<div class="tt-platform" aria-hidden="true"><i class="glow"></i><i class="shadow"></i><i class="rim"></i><i class="ticks"></i><i class="dash"></i><i class="arc"></i></div>`;
-  function turntable(root, items) {
-    root.innerHTML = PLATFORM + items.map((s, i) => `
-      <a class="tt-slide" href="${s.href}" tabindex="-1" aria-label="${s.name}">
-        <div class="tt-turn"><div class="tt-spin"><img src="${s.src}" alt="${s.alt || s.name}" ${s.eager && !i ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></div></div>
-        <span class="tt-name">${s.name} <i>→</i></span>
-      </a>`).join("");
-    const els = [...root.querySelectorAll(".tt-slide")];
-    let cur = -1;
-    const restart = (el) => { el.classList.add("reset"); el.offsetWidth; el.classList.remove("reset"); };
-    function set(i) {
-      if (i === cur) return;
-      const prev = els[cur];
-      cur = i;
-      if (prev) {
-        prev.classList.remove("on"); prev.classList.add("out");
-        setTimeout(() => { if (!prev.classList.contains("on")) { prev.classList.add("reset"); prev.classList.remove("out"); prev.offsetWidth; prev.classList.remove("reset"); } }, 750);
-      }
-      const el = els[i];
-      el.classList.remove("out"); restart(el); el.classList.add("on");
-      els.forEach((e, k) => { e.tabIndex = k === i ? 0 : -1; });
-    }
-    if (FINE_PTR) {
-      let r = null, queued = false, px = 0, py = 0;
-      const apply = () => {
-        queued = false;
-        if (!r) return;
-        const x = Math.max(0, Math.min(1, (px - r.left) / r.width)), y = Math.max(0, Math.min(1, (py - r.top) / r.height));
-        root.style.setProperty("--ry", ((x - 0.5) * 50).toFixed(1) + "deg");
-        root.style.setProperty("--rx", ((0.5 - y) * 14).toFixed(1) + "deg");
-      };
-      root.addEventListener("pointerenter", () => { r = root.getBoundingClientRect(); root.classList.add("tracking"); });
-      root.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(apply); } }, { passive: true });
-      root.addEventListener("pointerleave", () => { r = null; root.classList.remove("tracking"); root.style.setProperty("--ry", "0deg"); root.style.setProperty("--rx", "0deg"); });
-    }
-    new IntersectionObserver((e) => root.classList.toggle("idle", !e[0].isIntersecting), { rootMargin: "80px 0px" }).observe(root);
-    // decode every product image ahead of time, so the first spin-in never stalls on a decode
-    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
-    const predecode = () => idle(() => root.querySelectorAll("img").forEach((im) => {
-      im.loading = "eager";
-      if (im.decode) im.decode().catch(() => {});
-    }), { timeout: 2500 });
-    if (document.readyState === "complete") predecode(); else window.addEventListener("load", predecode, { once: true });
-    return { set };
-  }
-
-  /* ---------- hero ---------- */
+  /* ---------- hero viewer ---------- */
   const heroSet = [
-    { p: byId("px-h200"), src: "assets/products/hero-helmet.webp" },
-    { p: byId("px-c300"), src: "assets/products/hero-carrier.webp" },
-    { p: byId("px-s400"), src: "assets/products/hero-smart-shield.webp" },
-    { p: byId("px-j100"), src: "assets/products/hero-jacket.webp" },
-    { p: byId("px-p200"), src: "assets/products/hero-plate.webp" }
+    { p: byId("px-h200"), color: "coyote" },
+    { p: byId("px-c300"), color: "olive" },
+    { p: byId("px-s400"), color: "black" },
+    { p: byId("px-j100"), color: "white" },
+    { p: byId("px-p200"), color: "black" }
   ];
-  const heroTT = turntable($("#heroSlides"), heroSet.map((s) => ({ src: s.src, href: "product.html?id=" + s.p.id, name: s.p.name, eager: true })));
-  const stage = $("#heroSlides").parentElement;
-  let hi = -1, heroTimer, heroHover = false;
-  function setHero(i) {
+  const hero = new PXViewer.Viewer($("#heroViewer"), { particles: true, hud: true, camZ: 6.2, camY: 0.6, rotateSpeed: 0.35, interactive: true });
+  let hi = 0, heroTimer;
+  // models are built once and reused, so switching never rebuilds geometry
+  const heroModels = [];
+  const heroModel = (i) => heroModels[i] || (heroModels[i] = hero.prepare(Object.assign({}, heroSet[i].p.model, { color: heroSet[i].color })));
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+  (function warm(i) { if (i < heroSet.length) idle(() => { heroModel(i); warm(i + 1); }, { timeout: 1500 }); })(1);
+
+  // readouts slide/fade to the new value instead of jumping
+  function swapText(el, text) {
+    if (el.textContent === text) return;
+    el.classList.remove("swap");
+    void el.offsetWidth;
+    el.textContent = text;
+    el.classList.add("swap");
+  }
+  function scheduleHero() {
+    clearTimeout(heroTimer);
+    heroTimer = setTimeout(() => {
+      const busy = hero.lastInteract && performance.now() - hero.lastInteract < 4000;
+      if (busy || !hero.visible || document.hidden) return scheduleHero();
+      setHero((hi + 1) % heroSet.length);
+    }, 7000);
+  }
+  function setHero(i, instant) {
     hi = i;
     const s = heroSet[i];
-    heroTT.set(i);
-    $("#hudLevel").textContent = "NIJ " + s.p.level.split(" ")[0];
-    $("#hudModel").textContent = s.p.code;
-    $("#hudWeight").textContent = s.p.weight.split(" ")[0].toUpperCase() + " " + (s.p.weight.split(" ")[1] || "").toUpperCase();
+    hero.setModel(heroModel(i), { instant });
+    swapText($("#hudLevel"), "NIJ " + s.p.level.split(" ")[0]);
+    swapText($("#hudModel"), s.p.code);
+    swapText($("#hudWeight"), s.p.weight.split(" ")[0].toUpperCase() + " " + (s.p.weight.split(" ")[1] || "").toUpperCase());
     document.querySelectorAll("#heroSwitch button").forEach((b, k) => b.classList.toggle("on", k === i));
-    clearTimeout(heroTimer);
-    if (!heroHover) heroTimer = setTimeout(() => setHero((hi + 1) % heroSet.length), 7000);
+    scheduleHero();
   }
-  setHero(0);
-  stage.addEventListener("pointerenter", () => { heroHover = true; clearTimeout(heroTimer); });
-  stage.addEventListener("pointerleave", () => { heroHover = false; clearTimeout(heroTimer); heroTimer = setTimeout(() => setHero((hi + 1) % heroSet.length), 4000); });
+  setHero(0, true);
   $("#heroSwitch").addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (b) setHero(+b.dataset.i);
+    if (b && +b.dataset.i !== hi) setHero(+b.dataset.i);
   });
 
   /* ---------- lightweight: comparison bars ---------- */
@@ -164,20 +130,13 @@
       <div><a href="products.html#${c.id}" class="btn btn-ghost btn-sm">Explore ${c.short} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>`;
   }).join("");
-  // one representative product per range, same cut-outs and turntable as the hero
-  const SHOW_IMG = {
-    helmets: { id: "px-h200", src: "assets/products/hero-helmet.webp" },
-    "body-armour": { id: "px-c300", src: "assets/products/hero-carrier.webp" },
-    shields: { id: "px-s400", src: "assets/products/hero-smart-shield.webp" },
-    panels: { id: "px-p200", src: "assets/products/hero-plate.webp" }
-  };
-  const show = turntable($("#showTT"), SHOW_CATS.map((c) => ({ src: SHOW_IMG[c.id].src, href: "products.html#" + c.id, name: "Explore " + c.name, alt: byId(SHOW_IMG[c.id].id).name })));
+  const show = new PXViewer.Viewer($("#showViewer"), { interactive: true, camZ: 5.6, camY: 0.4, rotateSpeed: 0.4 });
   let curCat = -1;
   function setCat(i) {
     if (i === curCat) return;
     curCat = i;
     const c = SHOW_CATS[i];
-    show.set(i);
+    show.setModel(c.model, { instant: curCat === -1 });
     $("#showTag").textContent = `${c.num} / ${c.short}`;
     $("#showNum").textContent = c.num;
     document.querySelectorAll(".cat-block").forEach((b, k) => b.classList.toggle("on", k === i));

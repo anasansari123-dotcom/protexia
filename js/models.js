@@ -379,15 +379,16 @@
     // ---- retention harness: webbing straps + chin cup + rear dial ----
     const hz = new T.Group();
     hz.name = "harness";
+    const web = opts.webbing ? mat.fabric : mat.rubber;
     g.add(hz);
     const chin = V3(0, -0.86, 0.5);
     [-1, 1].forEach((s) => {
       const pf = s * 0.95, pb = s * 2.05;
       const fa = surf(rim(pf) - 0.03, pf, 0.95), ba = surf(rim(pb) - 0.03, pb, 0.95);
       const meet = V3(s * 0.72, -0.5, 0.2);
-      hz.add(mesh(strap([fa, V3(fa.x * 0.98, fa.y - 0.18, fa.z * 0.9), meet], 0.05, 0.01), mat.rubber));
-      hz.add(mesh(strap([ba, V3(ba.x * 0.98, ba.y - 0.12, ba.z * 0.85), meet], 0.05, 0.01), mat.rubber));
-      hz.add(mesh(strap([meet, V3(s * 0.55, -0.72, 0.38), V3(s * 0.14, chin.y, chin.z)], 0.05, 0.01), mat.rubber));
+      hz.add(mesh(strap([fa, V3(fa.x * 0.98, fa.y - 0.18, fa.z * 0.9), meet], 0.05, 0.01), web));
+      hz.add(mesh(strap([ba, V3(ba.x * 0.98, ba.y - 0.12, ba.z * 0.85), meet], 0.05, 0.01), web));
+      hz.add(mesh(strap([meet, V3(s * 0.55, -0.72, 0.38), V3(s * 0.14, chin.y, chin.z)], 0.05, 0.01), web));
       const buckle = mesh(rbox(0.06, 0.08, 0.025, 0.01), mat.gunmetal);
       buckle.position.copy(meet);
       buckle.lookAt(V3(0, -0.5, 0.2));
@@ -403,7 +404,7 @@
     dial.position.copy(surf(rim(PI) + 0.06 * PI, PI, 0.8));
     hz.add(dial);
     const neck = strap([surf(rim(2.05) - 0.03, 2.05, 0.93), dial.position.clone(), surf(rim(-2.05) - 0.03, -2.05, 0.93)], 0.06, 0.012);
-    hz.add(mesh(neck, mat.rubber));
+    hz.add(mesh(neck, web));
 
     // ---- optional ballistic visor ----
     if (opts.visor) {
@@ -507,7 +508,7 @@
 
     // MOLLE webbing
     if (opts.molle) {
-      const rows = opts.pouches ? [0.42, 0.25, -0.86] : [0.42, 0.25, -0.05, -0.3, -0.55, -0.8];
+      const rows = opts.loop ? [0.2, -0.86] : opts.pouches ? [0.42, 0.25, -0.86] : [0.42, 0.25, -0.05, -0.3, -0.55, -0.8];
       rows.forEach((y) => {
         for (let x = -0.66; x <= 0.67; x += 0.19) {
           const w = mesh(new T.BoxGeometry(0.16, 0.05, 0.022), mat.fabricDark);
@@ -533,6 +534,32 @@
         tab.position.set(x + Math.sin(ry) * 0.0, -0.27, frontZ(x) + 0.19);
         tab.rotation.y = ry;
         g.add(tab);
+      });
+    }
+    // hook-and-loop ID panel across the upper chest
+    if (opts.loop) {
+      let lg = new T.BoxGeometry(1.02, 0.26, 0.03, 24, 1, 1);
+      lg.translate(0, 0.42, 0);
+      lg = bendGeometry(lg, (x) => frontZ(x) + 0.02);
+      g.add(mesh(lg, mat.fabricDark));
+      for (let i = 1; i < 6; i++) {
+        const x = -0.51 + i * 0.17;
+        const seam = mesh(new T.BoxGeometry(0.006, 0.24, 0.006), mat.fabric);
+        seam.position.set(x, 0.42, frontZ(x) + 0.038);
+        g.add(seam);
+      }
+    }
+    // side utility pouches
+    if (opts.sidePouches) {
+      [-1, 1].forEach((s) => {
+        const x = s * 0.74, p = mesh(rbox(0.2, 0.36, 0.16, 0.04), mat.fabric);
+        p.position.set(x, -0.42, frontZ(x) + 0.02);
+        p.rotation.y = Math.atan(2 * bendK * x) + s * 0.35;
+        g.add(p);
+        const f = mesh(rbox(0.21, 0.1, 0.17, 0.03), mat.fabricDark);
+        f.position.set(x, -0.24, frontZ(x) + 0.025);
+        f.rotation.y = p.rotation.y;
+        g.add(f);
       });
     }
     // name tape / ID patch
@@ -575,7 +602,128 @@
   /* =========================================================
      SHIELD
      ========================================================= */
+  /* =========================================================
+     SMART BALLISTIC SHIELD (PX-S400)
+     body-profile shield, shoulder cut-outs, top display with
+     thermal + HD view, twin side cameras with LED illuminators
+     ========================================================= */
+  function smartScreenTexture() {
+    const c = document.createElement("canvas");
+    c.width = 1024; c.height = 400;
+    const g = c.getContext("2d");
+    g.fillStyle = "#07090b"; g.fillRect(0, 0, 1024, 400);
+    // status bar
+    g.fillStyle = "#e8ecef"; g.font = "bold 26px Arial";
+    g.fillText("THERMAL", 70, 42); g.fillText("HD VISION", 560, 42);
+    g.font = "22px Arial"; g.fillText("330  345   N   15   30", 250, 40); g.fillText("87%  14:32", 880, 40);
+    g.fillStyle = "#3bd16f"; g.fillRect(830, 22, 40, 20);
+    // thermal half
+    const th = g.createLinearGradient(0, 60, 0, 390);
+    th.addColorStop(0, "#2a0b5c"); th.addColorStop(0.55, "#6d1a8a"); th.addColorStop(1, "#c2367a");
+    g.fillStyle = th; g.fillRect(60, 60, 440, 330);
+    const body = (x, y, s) => {
+      const hg = g.createRadialGradient(x, y + 60 * s, 4, x, y + 60 * s, 90 * s);
+      hg.addColorStop(0, "#fff7b0"); hg.addColorStop(0.45, "#ffc21a"); hg.addColorStop(1, "rgba(255,120,0,0)");
+      g.fillStyle = hg;
+      g.beginPath(); g.arc(x, y, 16 * s, 0, Math.PI * 2); g.fill();
+      g.fillRect(x - 22 * s, y + 18 * s, 44 * s, 80 * s);
+      g.fillRect(x - 18 * s, y + 98 * s, 14 * s, 70 * s); g.fillRect(x + 4 * s, y + 98 * s, 14 * s, 70 * s);
+    };
+    body(170, 160, 1.05); body(285, 175, 0.85); body(420, 160, 1.05);
+    // temperature scale
+    const sc = g.createLinearGradient(0, 80, 0, 370);
+    sc.addColorStop(0, "#fff36b"); sc.addColorStop(0.5, "#ff4d00"); sc.addColorStop(1, "#4b00a8");
+    g.fillStyle = sc; g.fillRect(70, 80, 10, 290);
+    // HD half
+    const hd = g.createLinearGradient(0, 60, 0, 390);
+    hd.addColorStop(0, "#9aa29c"); hd.addColorStop(1, "#3b403d");
+    g.fillStyle = hd; g.fillRect(510, 60, 380, 330);
+    g.fillStyle = "#1a1d1c";
+    [[600, 170], [680, 185], [760, 175]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill(); g.fillRect(x - 16, y + 12, 32, 120); });
+    g.strokeStyle = "#39ff6a"; g.lineWidth = 3;
+    g.strokeRect(655, 150, 60, 60);
+    g.beginPath(); g.arc(820, 320, 50, 0, 7); g.stroke();
+    g.fillStyle = "#ff2a2a"; g.beginPath(); g.arc(820, 320, 6, 0, 7); g.fill();
+    // side buttons
+    g.strokeStyle = "#8fa3b3"; g.lineWidth = 3;
+    for (let i = 0; i < 4; i++) g.strokeRect(915, 70 + i * 70, 56, 56);
+    g.fillStyle = "#3bd16f"; g.fillRect(925, 360, 8, 30);
+    const t = new T.CanvasTexture(c);
+    t.encoding = T.sRGBEncoding;
+    t.anisotropy = 4;
+    return t;
+  }
+  function buildSmartShield(opts, mat) {
+    const g = new T.Group();
+    const D = 0.08, bendK = 0.16, PI = Math.PI;
+    // outline: narrow head section, shoulder notches, wide body, chamfered base
+    const s = new T.Shape();
+    s.moveTo(-0.3, -0.98);
+    s.lineTo(0.3, -0.98);
+    s.lineTo(0.53, -0.62);
+    s.lineTo(0.53, 0.5);
+    s.quadraticCurveTo(0.53, 0.58, 0.47, 0.58);
+    s.absarc(0.385, 0.58, 0.085, 0, PI, true);
+    s.lineTo(0.3, 0.9);
+    s.quadraticCurveTo(0.3, 0.98, 0.22, 0.98);
+    s.lineTo(-0.22, 0.98);
+    s.quadraticCurveTo(-0.3, 0.98, -0.3, 0.9);
+    s.lineTo(-0.3, 0.58);
+    s.absarc(-0.385, 0.58, 0.085, 0, PI, true);
+    s.quadraticCurveTo(-0.53, 0.58, -0.53, 0.5);
+    s.lineTo(-0.53, -0.62);
+    s.lineTo(-0.3, -0.98);
+    let geo = new T.ExtrudeGeometry(s, { depth: D, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 3, curveSegments: 20 });
+    geo.translate(0, 0, -D / 2);
+    geo = bendGeometry(geo, (x) => -x * x * bendK);
+    const face = new T.MeshStandardMaterial({ color: mat.shell.color.clone(), roughness: 0.88, metalness: 0.05, bumpMap: weaveTexture(), bumpScale: 0.006 });
+    g.add(mesh(geo, [face, mat.rubber]));
+    const frontZ = (x) => D / 2 + 0.02 - x * x * bendK;
+
+    // display housing + screen
+    const housing = mesh(rbox(0.56, 0.27, 0.06, 0.02), mat.gunmetal);
+    housing.position.set(0, 0.77, frontZ(0) + 0.025);
+    g.add(housing);
+    const scr = new T.Mesh(new T.PlaneGeometry(0.5, 0.2), new T.MeshStandardMaterial({ map: smartScreenTexture(), emissive: 0xffffff, emissiveMap: smartScreenTexture(), emissiveIntensity: 0.9, roughness: 0.25 }));
+    scr.position.set(0, 0.77, frontZ(0) + 0.057);
+    g.add(scr);
+    [[-0.25, 0.65], [0.25, 0.65], [-0.25, 0.89], [0.25, 0.89]].forEach(([x, y]) => {
+      const b = mesh(new T.CylinderGeometry(0.008, 0.008, 0.01, 8), mat.metal);
+      b.rotation.x = PI / 2; b.position.set(x, y, frontZ(0) + 0.058); g.add(b);
+    });
+
+    // twin side cameras with LED illuminators
+    [-1, 1].forEach((sd) => {
+      const cam = new T.Group();
+      cam.add(mesh(rbox(0.11, 0.13, 0.08, 0.015), mat.gunmetal));
+      const barrel = mesh(new T.CylinderGeometry(0.035, 0.035, 0.05, 20), mat.rubber);
+      barrel.rotation.x = PI / 2; barrel.position.set(0, 0.015, 0.05); cam.add(barrel);
+      const lens = mesh(new T.CircleGeometry(0.024, 20), new T.MeshPhysicalMaterial({ color: 0x1a2a6a, metalness: 0.3, roughness: 0.05, clearcoat: 1 }), false);
+      lens.position.set(0, 0.015, 0.076); cam.add(lens);
+      const led = mesh(new T.BoxGeometry(0.03, 0.02, 0.01), new T.MeshStandardMaterial({ color: 0xfff1b0, emissive: 0xffd86b, emissiveIntensity: 1.6 }), false);
+      led.position.set(0, -0.042, 0.045); cam.add(led);
+      cam.position.set(sd * 0.36, 0.8, frontZ(0.36) + 0.03);
+      g.add(cam);
+    });
+
+    // six mounting studs (rear handle and arm brace)
+    [[-0.3, 0.25], [0.3, 0.25], [-0.3, -0.12], [0.3, -0.12], [-0.13, -0.6], [0.13, -0.6]].forEach(([x, y]) => {
+      const st = mesh(new T.SphereGeometry(0.022, 16, 10, 0, PI * 2, 0, PI / 2), mat.metal);
+      st.rotation.x = PI / 2; st.position.set(x, y, frontZ(x)); g.add(st);
+    });
+    // rear handle
+    const hp = [V3(-0.12, 0.05, -D / 2), V3(-0.12, 0.05, -0.18), V3(0.12, 0.05, -0.18), V3(0.12, 0.05, -D / 2)];
+    g.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(hp), 24, 0.025, 10), mat.rubber));
+    // stand feet
+    [-0.17, 0.17].forEach((x) => {
+      const f = mesh(new T.BoxGeometry(0.05, 0.1, 0.22), mat.rubber);
+      f.position.set(x, -1.02, -0.04); g.add(f);
+    });
+    return g;
+  }
+
   function buildShield(opts, mat) {
+    if (opts.smart) return buildSmartShield(opts, mat);
     const g = new T.Group();
     const mobile = !!opts.mobile, rifle = !!opts.rifle;
     const W = mobile ? 1.6 : rifle ? 1.15 : 1.05;

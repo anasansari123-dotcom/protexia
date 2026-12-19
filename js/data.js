@@ -118,7 +118,7 @@ window.PX_PRODUCTS = [
       { type: "image", src: "assets/products/helmet-high-cut.webp", label: "Helmet", fit: "cutout" },
       { type: "image", src: "assets/products/helmet-nvg.webp", label: "With NVG", fit: "cutout" }
     ],
-    model: { type: "helmet", opts: { cut: "high" } },
+    model: { type: "helmet", opts: { cut: "high", webbing: true } },
     colors: ["coyote", "olive", "black", "ranger"],
     level: "IIIA", weight: "1.15 kg", material: "UHMWPE",
     description: "A high-cut ballistic helmet in Coyote Tan with a UHMWPE shell, which weighs less than aramid for the same protection. The raised cut above the ears leaves room for communication headsets. Moulded side accessory rails take lights, cameras and counterweights, and the front mount accepts a standard NVG mount and night-vision monocular or binocular. A 4-point harness with chin cup and quick-release buckle keeps the helmet stable during movement.",
@@ -172,7 +172,7 @@ window.PX_PRODUCTS = [
     tagline: "Mission-ready carrier with magazine pouches.",
     image: "assets/products/plate-carrier-card.jpg", fit: "cover",
     gallery: [{ type: "image", src: "assets/products/plate-carrier.jpg", label: "Front", fit: "contain" }],
-    model: { type: "vest", opts: { molle: true, pouches: true } },
+    model: { type: "vest", opts: { molle: true, pouches: true, loop: true, sidePouches: true } },
     colors: ["olive", "coyote", "ranger", "black"],
     level: "III / IV", weight: "1.3 kg (empty)", material: "500D Cordura",
     description: "A tactical plate carrier in Olive made from 500D Cordura. It holds SAPI-pattern hard plates front and back. The front has a large hook-and-loop panel for ID and unit patches above rows of MOLLE webbing, and it is supplied with two double rifle-magazine pouches and side utility pouches, so the carrier is ready for a mission straight out of the box.",
@@ -226,8 +226,8 @@ window.PX_PRODUCTS = [
       { type: "image", src: "assets/products/smart-shield.jpg", label: "Smart display" },
       { type: "image", src: "assets/products/shield-panel.jpg", label: "Shield body" }
     ],
-    model: null, // no 3D: the generic shield model has a glass viewport, this one has a camera display
-    colors: [],
+    model: { type: "shield", opts: { smart: true } },
+    colors: ["black"],
     level: "III", weight: "On request", material: "Composite + electronics",
     description: "A body-profile ballistic shield with a built-in surveillance display. Instead of a glass viewport, two side-mounted cameras with LED illuminators feed a sealed screen at the top of the shield, so the operator sees what is ahead without exposing their head. The display shows a thermal view and an HD day/night view side by side, with compass heading, target marker and status readouts. Shoulder cut-outs let the operator aim past the shield edge.",
     features: ["Split-screen thermal + HD vision display", "Twin side cameras with LED illuminators", "Compass heading and target marker overlay", "Photo and video capture for evidence", "Shoulder cut-outs for weapon and viewing", "6-point rear mounting for handle and arm brace"],
