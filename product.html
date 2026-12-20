@@ -170,7 +170,8 @@
         $("#pdViews").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
         $("#pdHint").classList.add("below-views");
       } else $("#pdViews").remove();
-      if (views.length) show(0);
+      // open on the 3D view by default when the product has a model
+      if (views.length) show(p.model ? views.length - 1 : 0);
 
       // related
       let rel = PX_PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id);
